@@ -1,0 +1,1178 @@
+{
+  "version": 1,
+  "generated_at": "2026-07-01T11:41:41.703Z",
+  "disclosure": "Disclosure: Some links may be affiliate links. Peptide Fact Checks may earn a commission if you use them. That does not affect evidence grades, verdicts, or vendor transparency notes.",
+  "peptides": [
+    {
+      "name": "BPC-157",
+      "slug": "bpc-157",
+      "aliases": [
+        "BPC 157",
+        "Body Protection Compound 157"
+      ],
+      "category": "research peptide",
+      "common_claims": [
+        "injury recovery",
+        "gut health",
+        "tendon healing"
+      ],
+      "regulatory_notes": "Many public BPC-157 claims involve research-use-only products, injection talk, or disease-adjacent language. Those claims need careful review before they are treated as consumer guidance.",
+      "safety_notes": "Be wary of posts that turn personal recovery stories into broad promises. Peptide Fact Checks does not publish dosing, injection, or self-administration instructions.",
+      "evidence_summary": "BPC-157 is one of the loudest recovery peptides online. Peptide Fact Checks tracks the common injury, tendon, and gut-health claims separately so anecdotes do not get treated like human clinical evidence.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "Epitalon",
+      "slug": "epitalon",
+      "aliases": [
+        "Epithalon",
+        "Epithalamin"
+      ],
+      "category": "longevity peptide",
+      "common_claims": [
+        "aging",
+        "sleep"
+      ],
+      "regulatory_notes": "Anti-aging and disease-prevention language can create high-risk claims when evidence is weak or context is missing.",
+      "safety_notes": "Longevity claims deserve extra skepticism when they rely on broad mechanisms, animal work, or influencer summaries.",
+      "evidence_summary": "Epitalon is often wrapped in longevity, sleep, and anti-aging claims. Peptide Fact Checks looks for the exact human outcome behind each claim before assigning a grade.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "GHK-Cu",
+      "slug": "ghk-cu",
+      "aliases": [
+        "GHK Cu",
+        "Copper peptide"
+      ],
+      "category": "cosmetic peptide",
+      "common_claims": [
+        "skin appearance",
+        "hair appearance"
+      ],
+      "regulatory_notes": "Cosmetic claims, supplement-style claims, and medical treatment claims should not be blended together.",
+      "safety_notes": "Look for the exact product form and evidence source before assuming a topical, cosmetic, or research discussion applies to personal use.",
+      "evidence_summary": "GHK-Cu is commonly discussed for skin appearance and hair-related claims. Cosmetic framing, product form, and evidence quality matter for each claim.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "Ipamorelin",
+      "slug": "ipamorelin",
+      "aliases": [
+        "IPA"
+      ],
+      "category": "growth hormone secretagogue",
+      "common_claims": [
+        "recovery",
+        "body composition"
+      ],
+      "regulatory_notes": "Body-composition and hormone-related claims can trigger medical, compounding, or prescription-drug concerns.",
+      "safety_notes": "Do not treat hormone-signaling claims as self-use guidance. Peptide Fact Checks keeps dosing and protocol language off public pages.",
+      "evidence_summary": "Ipamorelin is commonly discussed around growth hormone signaling, body composition, and recovery. Each claim needs a narrow evidence check.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 2
+    },
+    {
+      "name": "Melanotan II",
+      "slug": "melanotan-ii",
+      "aliases": [
+        "MT-II",
+        "Melanotan 2"
+      ],
+      "category": "melanocortin peptide",
+      "common_claims": [
+        "tanning",
+        "sexual function"
+      ],
+      "regulatory_notes": "Tanning and sexual-function claims can be high risk when products are sold outside approved medical channels or marketed with safety certainty.",
+      "safety_notes": "Be cautious with content that normalizes unapproved product use or minimizes adverse-event uncertainty.",
+      "evidence_summary": "Melanotan II is usually discussed around tanning and sexual-function claims. Those topics bring safety, regulatory, and claim-wording concerns that need careful handling.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "MOTS-c",
+      "slug": "mots-c",
+      "aliases": [
+        "MOTSc",
+        "MOTS c"
+      ],
+      "category": "mitochondrial peptide",
+      "common_claims": [
+        "metabolic health",
+        "exercise performance"
+      ],
+      "regulatory_notes": "Metabolic and performance claims can become medical or drug-like claims depending on wording and context.",
+      "safety_notes": "Be skeptical of content that jumps from cell or animal findings to personal performance recommendations.",
+      "evidence_summary": "MOTS-c is often promoted for metabolism, endurance, and longevity. Those claims need separate review because mechanistic interest is not the same as proven human benefit.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "Semax",
+      "slug": "semax",
+      "aliases": [
+        "NA Semax",
+        "N-Acetyl Semax"
+      ],
+      "category": "nootropic peptide",
+      "common_claims": [
+        "focus",
+        "cognition"
+      ],
+      "regulatory_notes": "Legal status, product claims, and approved-use context can vary by market, so claims need source-specific review.",
+      "safety_notes": "Cognition claims should be read narrowly and should not replace clinician guidance for neurological or psychiatric concerns.",
+      "evidence_summary": "Semax is discussed in nootropic circles for focus and cognition. Peptide Fact Checks tracks whether claims rely on controlled human evidence, regional medical use, or anecdote.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "Sermorelin",
+      "slug": "sermorelin",
+      "aliases": [
+        "GRF 1-29",
+        "GHRH 1-29"
+      ],
+      "category": "growth hormone releasing hormone analog",
+      "common_claims": [
+        "growth hormone stimulation"
+      ],
+      "regulatory_notes": "Prescription, compounding, and clinic-marketing claims require careful source review.",
+      "safety_notes": "Personal hormone decisions belong with licensed clinicians, not generalized internet protocols.",
+      "evidence_summary": "Sermorelin has legitimate medical context, but wellness claims can overextend that context. Peptide Fact Checks separates labeled or clinician-supervised use from broader internet claims.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "TB-500",
+      "slug": "tb-500",
+      "aliases": [
+        "TB500",
+        "Thymosin beta-4 fragment"
+      ],
+      "category": "research peptide",
+      "common_claims": [
+        "recovery",
+        "soft tissue repair"
+      ],
+      "regulatory_notes": "Claims around repair, recovery speed, and injectable use can cross into high-risk promotional territory and require human review.",
+      "safety_notes": "Treat broad recovery promises cautiously unless the claim points to relevant human evidence and clear regulatory context.",
+      "evidence_summary": "TB-500 is usually promoted around soft-tissue recovery and training setbacks. We separate those claims by exact outcome before grading the supporting evidence.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 1
+    },
+    {
+      "name": "Tesamorelin",
+      "slug": "tesamorelin",
+      "aliases": [
+        "Egrifta",
+        "Egrifta SV",
+        "Egrifta WR"
+      ],
+      "category": "FDA-approved prescription peptide analog",
+      "common_claims": [
+        "HIV-associated lipodystrophy"
+      ],
+      "regulatory_notes": "FDA labeling supports a specific approved indication. Broader weight-loss, bodybuilding, or wellness claims need separate review.",
+      "safety_notes": "Peptide Fact Checks discusses the labeled claim context only and does not provide dosing, protocol, or personal treatment advice.",
+      "evidence_summary": "Tesamorelin has a narrow FDA-labeled context for reducing excess abdominal fat in adults with HIV-associated lipodystrophy. That does not make it a general weight-loss peptide.",
+      "status": "Reviewed claim available",
+      "last_reviewed": "2026-07-01",
+      "published_claim_count": 2
+    }
+  ],
+  "claims": [
+    {
+      "id": "3e04eb95-9aea-44e9-9dae-1faeff712dd4",
+      "slug": "bpc-157-tendon-healing-humans",
+      "peptide_name": "BPC-157",
+      "peptide_slug": "bpc-157",
+      "claim_text": "BPC-157 improves tendon healing in humans.",
+      "claim_type": "efficacy",
+      "outcome": "tendon healing",
+      "population": "humans",
+      "evidence_grade": "D",
+      "verdict": "mostly_animal_evidence",
+      "confidence_score": 42,
+      "risk_level": "high",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "Most cited evidence is preclinical or review-level. This starter review did not find robust controlled human tendon-healing trials or enough clinical safety data to support broad recovery claims.",
+      "evidence": [
+        {
+          "title": "Gastric pentadecapeptide body protection compound BPC 157 and its role in accelerating musculoskeletal soft tissue healing.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30915550/",
+          "source_type": "review_article",
+          "publication_date": "2019-08-01",
+          "summary": "Candidate PubMed evidence for BPC-157 / injury recovery: Gastric pentadecapeptide body protection compound BPC 157 and its role in accelerating musculoskeletal soft tissue healing. Journal: Cell and tissue research. This source supports evidence review and should not be treated as dosing guidance or personalized medical advice.",
+          "quality_score": 68
+        },
+        {
+          "title": "Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40756949/",
+          "source_type": "review_article",
+          "publication_date": "2025-07-31",
+          "summary": "Candidate PubMed evidence for BPC-157 / injury recovery: Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review. Journal: HSS journal : the musculoskeletal journal of Hospital for Special Surgery. This source supports evidence review and should not be treated as dosing guidance or personalized medical advice.",
+          "quality_score": 68
+        }
+      ]
+    },
+    {
+      "id": "226f2f09-9674-4d2a-8c70-3a0f4fe6adf2",
+      "slug": "epitalon-longevity-humans",
+      "peptide_name": "Epitalon",
+      "peptide_slug": "epitalon",
+      "claim_text": "Epitalon extends human lifespan.",
+      "claim_type": "efficacy",
+      "outcome": "human lifespan extension",
+      "population": "humans",
+      "evidence_grade": "F",
+      "verdict": "unsupported",
+      "confidence_score": 30,
+      "risk_level": "high",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "Cell-line and aging-marker discussions do not establish that Epitalon extends human lifespan. Public longevity claims should be treated as unsupported unless controlled human outcome evidence is attached.",
+      "evidence": [
+        {
+          "title": "Identification of the small research tetra peptide Epitalon, assumed to be a potential treatment for cancer, old age and Retinitis Pigmentosa in two illegal pharmaceutical preparations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25535022/",
+          "source_type": "regulatory_document",
+          "publication_date": "2015-03-01",
+          "summary": "Drug-testing source relevant to illegal preparation and regulatory-risk context for Epitalon claims.",
+          "quality_score": 55
+        },
+        {
+          "title": "Epitalon increases telomere length in human cell lines through telomerase upregulation or ALT activity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40908429/",
+          "source_type": "in_vitro_study",
+          "publication_date": "2025-09-04",
+          "summary": "Cell-line source for telomere-related mechanisms; not evidence of human lifespan extension.",
+          "quality_score": 48
+        }
+      ]
+    },
+    {
+      "id": "e56bd791-e3b2-486a-b248-ba74b66767f4",
+      "slug": "ghk-cu-wrinkle-appearance",
+      "peptide_name": "GHK-Cu",
+      "peptide_slug": "ghk-cu",
+      "claim_text": "GHK-Cu improves skin appearance.",
+      "claim_type": "efficacy",
+      "outcome": "skin appearance",
+      "population": "adults using skin-care products",
+      "evidence_grade": "C",
+      "verdict": "limited_evidence",
+      "confidence_score": 58,
+      "risk_level": "medium",
+      "regulatory_risk": "medium",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "GHK-Cu has mechanistic and review-level support for skin-regeneration pathways, but public claims should stay formulation-specific and should not imply that every copper peptide product has proven clinical effects.",
+      "evidence": [
+        {
+          "title": "GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26236730/",
+          "source_type": "review_article",
+          "publication_date": "2015-01-01",
+          "summary": "Review source for GHK skin-regeneration mechanisms and pathway-level evidence.",
+          "quality_score": 70
+        },
+        {
+          "title": "The potential of GHK as an anti-aging peptide.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35083444/",
+          "source_type": "review_article",
+          "publication_date": "2020-03-27",
+          "summary": "Review source for GHK anti-aging and skin-related biological plausibility, with limits for consumer product claims.",
+          "quality_score": 66
+        }
+      ]
+    },
+    {
+      "id": "f1249fea-ccfd-45ba-a163-ea8ee603ddde",
+      "slug": "ipamorelin-gh-release",
+      "peptide_name": "Ipamorelin",
+      "peptide_slug": "ipamorelin",
+      "claim_text": "Ipamorelin increases growth hormone release in human volunteers.",
+      "claim_type": "mechanism",
+      "outcome": "growth hormone release",
+      "population": "human volunteers",
+      "evidence_grade": "B",
+      "verdict": "supported",
+      "confidence_score": 76,
+      "risk_level": "high",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "A narrow human volunteer biomarker claim is supported. This does not prove body-composition, recovery, anti-aging, or self-use claims.",
+      "evidence": [
+        {
+          "title": "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10496658/",
+          "source_type": "non_randomized_human_study",
+          "publication_date": "1999-09-01",
+          "summary": "Candidate PubMed evidence for Ipamorelin / injury recovery: Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers. Journal: Pharmaceutical research. This source supports evidence review and should not be treated as dosing guidance or personalized medical advice.",
+          "quality_score": 88
+        },
+        {
+          "title": "Structure-activity relationship for peptidic growth hormone secretagogues.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26811125/",
+          "source_type": "review_article",
+          "publication_date": "2017-01-01",
+          "summary": "Review source for growth-hormone secretagogue class context; not proof of consumer outcome claims.",
+          "quality_score": 62
+        }
+      ]
+    },
+    {
+      "id": "7bb625f3-4706-4b99-8749-f725523fbe4f",
+      "slug": "ipamorelin-injury-recovery",
+      "peptide_name": "Ipamorelin",
+      "peptide_slug": "ipamorelin",
+      "claim_text": "Ipamorelin is claimed to help with injury recovery in humans.",
+      "claim_type": "regulatory_status",
+      "outcome": "injury recovery",
+      "population": "humans",
+      "evidence_grade": "C",
+      "verdict": "limited_evidence",
+      "confidence_score": 55,
+      "risk_level": "medium",
+      "regulatory_risk": "medium",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:41:15.911Z",
+      "reviewer_notes": "Available evidence is limited or indirect. Public language should stay cautious until human clinical evidence is verified.",
+      "evidence": [
+        {
+          "title": "Safety and Efficacy of Ipamorelin for Management of Post-Operative Ileus",
+          "url": "https://clinicaltrials.gov/study/NCT00672074",
+          "source_type": "clinical_trial_registry",
+          "publication_date": "2017-04-14",
+          "summary": "ClinicalTrials.gov registry record for Ipamorelin / injury recovery. Status: COMPLETED. Phase: PHASE2. The purpose of this study is to determine if ipamorelin is safe and effective in the management of post-operative ileus.",
+          "quality_score": 64
+        },
+        {
+          "title": "Safety and Efficacy of Ipamorelin Compared to Placebo for the Recovery of Gastrointestinal Function",
+          "url": "https://clinicaltrials.gov/study/NCT01280344",
+          "source_type": "clinical_trial_registry",
+          "publication_date": "2017-04-13",
+          "summary": "ClinicalTrials.gov registry record for Ipamorelin / injury recovery. Status: COMPLETED. Phase: PHASE2. Post-operative administration of ipamorelin is expected to reduce time to recovery of Gastrointestinal (GI) function in patients who have undergone partial small and/or large bowel resection.",
+          "quality_score": 64
+        },
+        {
+          "title": "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10496658/",
+          "source_type": "non_randomized_human_study",
+          "publication_date": "1999-09-01",
+          "summary": "Candidate PubMed evidence for Ipamorelin / injury recovery: Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers. Journal: Pharmaceutical research. This source supports evidence review and should not be treated as dosing guidance or personalized medical advice.",
+          "quality_score": 88
+        },
+        {
+          "title": "Prospective, randomized, controlled, proof-of-concept study of the Ghrelin mimetic ipamorelin for the management of postoperative ileus in bowel resection patients",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25331030/",
+          "source_type": "randomized_human_trial",
+          "publication_date": "2014-12-01",
+          "summary": "Candidate PubMed evidence for Ipamorelin / injury recovery: Prospective, randomized, controlled, proof-of-concept study of the Ghrelin mimetic ipamorelin for the management of postoperative ileus in bowel resection patients. Journal: International journal of colorectal disease. This source supports evidence review and should not be treated as dosing guidance or personalized medical advice.",
+          "quality_score": 88
+        },
+        {
+          "title": "Determination of growth hormone releasing peptides metabolites in human urine after nasal administration of GHRP-1, GHRP-2, GHRP-6, Hexarelin, and Ipamorelin",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25869809/",
+          "source_type": "non_randomized_human_study",
+          "publication_date": "2015-10-01",
+          "summary": "Candidate PubMed evidence for Ipamorelin / injury recovery: Determination of growth hormone releasing peptides metabolites in human urine after nasal administration of GHRP-1, GHRP-2, GHRP-6, Hexarelin, and Ipamorelin. Journal: Drug testing and analysis. This source supports evidence review and should not be treated as dosing guidance or personalized medical advice.",
+          "quality_score": 74
+        }
+      ]
+    },
+    {
+      "id": "0892b63e-5a5a-45b1-9cb8-a856cdfbf07a",
+      "slug": "melanotan-ii-tanning-safety",
+      "peptide_name": "Melanotan II",
+      "peptide_slug": "melanotan-ii",
+      "claim_text": "Melanotan II is a safe tanning peptide.",
+      "claim_type": "safety",
+      "outcome": "tanning safety",
+      "population": "consumers seeking tanning",
+      "evidence_grade": "F",
+      "verdict": "risky",
+      "confidence_score": 88,
+      "risk_level": "critical",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "The reviewed sources raise safety and unregulated-use concerns. A blanket claim that Melanotan II is a safe tanning peptide is not supported.",
+      "evidence": [
+        {
+          "title": "Effect of an alpha-melanocyte stimulating hormone analog on penile erection and sexual desire in men with organic erectile dysfunction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11018622/",
+          "source_type": "non_randomized_human_study",
+          "publication_date": "2000-10-01",
+          "summary": "Human study source noting adverse effects such as nausea in Melanotan II exposure context.",
+          "quality_score": 62
+        },
+        {
+          "title": "Melanotan-associated melanoma in situ.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22724573/",
+          "source_type": "case_report",
+          "publication_date": "2012-11-01",
+          "summary": "Case-report source relevant to melanocytic safety concerns around Melanotan use.",
+          "quality_score": 68
+        },
+        {
+          "title": "Risks of unregulated use of alpha-melanocyte-stimulating hormone analogues: a review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28266027/",
+          "source_type": "review_article",
+          "publication_date": "2017-10-01",
+          "summary": "Review source discussing risks of unregulated melanotan and related alpha-MSH analogue use.",
+          "quality_score": 82
+        }
+      ]
+    },
+    {
+      "id": "9917f469-dbdb-4b02-8192-2b1a90e94ae1",
+      "slug": "mots-c-metabolic-health",
+      "peptide_name": "MOTS-c",
+      "peptide_slug": "mots-c",
+      "claim_text": "MOTS-c improves metabolic health in humans.",
+      "claim_type": "efficacy",
+      "outcome": "metabolic health",
+      "population": "humans",
+      "evidence_grade": "D",
+      "verdict": "mostly_animal_evidence",
+      "confidence_score": 40,
+      "risk_level": "high",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "MOTS-c has interesting metabolic and mitochondrial biology, but this starter review found mostly preclinical or indirect evidence for broad human metabolic-health claims.",
+      "evidence": [
+        {
+          "title": "MOTS-c peptide regulates adipose homeostasis to prevent ovariectomy-induced metabolic dysfunction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30725119/",
+          "source_type": "animal_study",
+          "publication_date": "2019-04-01",
+          "summary": "Animal-model source for MOTS-c metabolic effects; relevant but indirect for human metabolic-health claims.",
+          "quality_score": 58
+        },
+        {
+          "title": "The mitochondrial-derived peptide MOTS-c relieves hyperglycemia and insulin resistance in gestational diabetes mellitus.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34798268/",
+          "source_type": "mechanistic_paper",
+          "publication_date": "2022-01-01",
+          "summary": "MOTS-c metabolic biology source; disease-adjacent and not sufficient by itself for broad consumer metabolic-health claims.",
+          "quality_score": 62
+        }
+      ]
+    },
+    {
+      "id": "9dd5784e-5815-41a8-bea9-8c25eef08def",
+      "slug": "semax-focus-humans",
+      "peptide_name": "Semax",
+      "peptide_slug": "semax",
+      "claim_text": "Semax improves focus in humans.",
+      "claim_type": "efficacy",
+      "outcome": "focus",
+      "population": "humans",
+      "evidence_grade": "D",
+      "verdict": "mostly_animal_evidence",
+      "confidence_score": 35,
+      "risk_level": "medium",
+      "regulatory_risk": "medium",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "The sources found for this starter review were animal or mechanistic studies, not strong evidence that Semax improves focus in healthy humans.",
+      "evidence": [
+        {
+          "title": "Semax, an analogue of adrenocorticotropin (4-10), binds specifically and increases levels of brain-derived neurotrophic factor protein in rat basal forebrain.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16635254/",
+          "source_type": "animal_study",
+          "publication_date": "2006-04-01",
+          "summary": "Rat mechanistic source for Semax and BDNF signaling; indirect for human focus claims.",
+          "quality_score": 55
+        },
+        {
+          "title": "Semax, synthetic ACTH(4-10) analogue, attenuates behavioural and neurochemical alterations following early-life fluvoxamine exposure in white rats.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33418449/",
+          "source_type": "animal_study",
+          "publication_date": "2021-04-01",
+          "summary": "Rat behavioral/neurochemical source; not direct evidence of improved focus in humans.",
+          "quality_score": 50
+        }
+      ]
+    },
+    {
+      "id": "8c037b99-c37f-4b29-9569-4ae4219af755",
+      "slug": "sermorelin-gh-stimulation",
+      "peptide_name": "Sermorelin",
+      "peptide_slug": "sermorelin",
+      "claim_text": "Sermorelin stimulates growth hormone release in humans.",
+      "claim_type": "mechanism",
+      "outcome": "growth hormone stimulation",
+      "population": "humans",
+      "evidence_grade": "B",
+      "verdict": "supported",
+      "confidence_score": 74,
+      "risk_level": "medium",
+      "regulatory_risk": "medium",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "A narrow growth-hormone stimulation claim is supported in endocrine context. It should not be stretched into broad anti-aging, body-composition, or protocol claims.",
+      "evidence": [
+        {
+          "title": "Sermorelin: a better approach to management of adult-onset growth hormone insufficiency?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18046908/",
+          "source_type": "review_article",
+          "publication_date": "2006-01-01",
+          "summary": "Review source for sermorelin in adult growth-hormone insufficiency context.",
+          "quality_score": 72
+        },
+        {
+          "title": "Growth hormone releasing hormone.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2429796/",
+          "source_type": "review_article",
+          "publication_date": "1986-08-01",
+          "summary": "Endocrine review source for growth-hormone releasing hormone biology and stimulation context.",
+          "quality_score": 68
+        }
+      ]
+    },
+    {
+      "id": "1738122e-be0c-463f-aa35-e0e27c6f8bd5",
+      "slug": "tb-500-soft-tissue-recovery-humans",
+      "peptide_name": "TB-500",
+      "peptide_slug": "tb-500",
+      "claim_text": "TB-500 speeds soft tissue recovery in humans.",
+      "claim_type": "efficacy",
+      "outcome": "soft tissue recovery",
+      "population": "humans",
+      "evidence_grade": "D",
+      "verdict": "overhyped",
+      "confidence_score": 38,
+      "risk_level": "high",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "The available evidence found here is mostly about thymosin beta-4 biology and clinical exploration, not direct proof that consumer TB-500 products speed soft-tissue recovery in humans.",
+      "evidence": [
+        {
+          "title": "Thymosin beta-4: a multi-functional regenerative peptide. Basic properties and clinical applications.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22074294/",
+          "source_type": "review_article",
+          "publication_date": "2012-01-01",
+          "summary": "Review source for thymosin beta-4 biology and regenerative applications; indirect evidence for consumer TB-500 claims.",
+          "quality_score": 70
+        },
+        {
+          "title": "Thymosin beta 4 and the eye: the journey from bench to bedside.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30063853/",
+          "source_type": "review_article",
+          "publication_date": "2018-07-01",
+          "summary": "Review source showing thymosin beta-4 clinical exploration in a specific tissue context, not proof of broad TB-500 recovery claims.",
+          "quality_score": 68
+        }
+      ]
+    },
+    {
+      "id": "0c83e574-90d1-4322-94ad-953558412456",
+      "slug": "tesamorelin-general-weight-loss",
+      "peptide_name": "Tesamorelin",
+      "peptide_slug": "tesamorelin",
+      "claim_text": "Tesamorelin is proven for general weight loss.",
+      "claim_type": "efficacy",
+      "outcome": "general weight loss",
+      "population": "adults seeking weight loss",
+      "evidence_grade": "F",
+      "verdict": "misleading",
+      "confidence_score": 90,
+      "risk_level": "high",
+      "regulatory_risk": "high",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T11:06:11.189Z",
+      "reviewer_notes": "Tesamorelin evidence and labeling support a narrow HIV-associated lipodystrophy context. General weight-loss claims are misleading because the prescribing information says it is not indicated for weight-loss management.",
+      "evidence": [
+        {
+          "title": "Effects of tesamorelin, a growth hormone-releasing factor, in HIV-infected patients with abdominal fat accumulation: a randomized placebo-controlled trial with a safety extension.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20101189/",
+          "source_type": "randomized_human_trial",
+          "publication_date": "2010-01-01",
+          "summary": "Randomized human trial source for tesamorelin in HIV-associated abdominal fat accumulation.",
+          "quality_score": 88
+        },
+        {
+          "title": "Effects of tesamorelin (TH9507), a growth hormone-releasing factor analog, in human immunodeficiency virus-infected patients with excess abdominal fat: a pooled analysis of two multicenter, double-blind placebo-controlled phase 3 trials with safety extension data.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20554713/",
+          "source_type": "randomized_human_trial",
+          "publication_date": "2010-06-01",
+          "summary": "Phase 3 pooled human trial source supporting the HIV-associated abdominal-fat context, not broad general weight loss.",
+          "quality_score": 88
+        },
+        {
+          "title": "EGRIFTA SV prescribing information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf",
+          "source_type": "regulatory_document",
+          "publication_date": "2019-01-01",
+          "summary": "FDA prescribing information frames tesamorelin use around HIV-associated lipodystrophy and states that it is not indicated for weight-loss management.",
+          "quality_score": 95
+        }
+      ]
+    },
+    {
+      "id": "d3ef86c0-8bb3-4dfa-b8b0-dc0e9ea82cec",
+      "slug": "tesamorelin-hiv-lipodystrophy-abdominal-fat",
+      "peptide_name": "Tesamorelin",
+      "peptide_slug": "tesamorelin",
+      "claim_text": "Tesamorelin reduces excess abdominal fat in adults with HIV-associated lipodystrophy.",
+      "claim_type": "efficacy",
+      "outcome": "abdominal fat reduction in HIV-associated lipodystrophy",
+      "population": "adults with HIV-associated lipodystrophy",
+      "evidence_grade": "A",
+      "verdict": "supported",
+      "confidence_score": 92,
+      "risk_level": "medium",
+      "regulatory_risk": "medium",
+      "last_reviewed": "2026-07-01",
+      "published_at": "2026-07-01T03:46:03.197Z",
+      "reviewer_notes": "Approved only within the narrow FDA-labeled context. Do not generalize to ordinary weight loss.",
+      "evidence": [
+        {
+          "title": "EGRIFTA WR prescribing information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf",
+          "source_type": "regulatory_document",
+          "publication_date": "2025-01-01",
+          "summary": "FDA labeling states that EGRIFTA WR is indicated for reducing excess abdominal fat in HIV-infected adults with lipodystrophy and is not indicated for weight loss management.",
+          "quality_score": 95
+        }
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "slug": "coa-literacy-resource",
+      "name": "COA literacy guide",
+      "website": null,
+      "affiliate_status": "no_affiliate_relationship",
+      "sponsor_status": "not_sponsored",
+      "coa_available": true,
+      "third_party_testing": true,
+      "batch_testing": true,
+      "public_claim_risk": "low",
+      "regulatory_risk": "low",
+      "risk_label": "resource_only",
+      "editorial_score": null,
+      "last_reviewed": "2026-07-01",
+      "reviewer_notes": "A certificate of analysis can be useful, but only when the lab, batch, method, and matching product details are clear."
+    },
+    {
+      "slug": "transparent-testing-lab-index",
+      "name": "Vendor transparency checklist",
+      "website": null,
+      "affiliate_status": "no_affiliate_relationship",
+      "sponsor_status": "not_sponsored",
+      "coa_available": true,
+      "third_party_testing": true,
+      "batch_testing": true,
+      "public_claim_risk": "low",
+      "regulatory_risk": "low",
+      "risk_label": "resource_only",
+      "editorial_score": null,
+      "last_reviewed": "2026-07-01",
+      "reviewer_notes": "Use this checklist to compare peptide vendors without treating polished product pages as proof of quality, legality, or safety."
+    }
+  ],
+  "articles": [
+    {
+      "slug": "ipamorelin-injury-recovery-research-note",
+      "title": "Ipamorelin for injury recovery: evidence check",
+      "description": "Research note for the reviewed claim: Ipamorelin is claimed to help with injury recovery in humans.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "ipamorelin-injury-recovery"
+      ],
+      "related_peptide_slugs": [
+        "ipamorelin"
+      ],
+      "sections": [
+        {
+          "heading": "Verdict",
+          "body": "limited evidence"
+        },
+        {
+          "heading": "Evidence Grade",
+          "body": "C"
+        },
+        {
+          "heading": "Claim",
+          "body": "Ipamorelin is claimed to help with injury recovery in humans."
+        },
+        {
+          "heading": "What the evidence shows",
+          "body": "Available evidence is limited or indirect. Public language should stay cautious until human clinical evidence is verified."
+        },
+        {
+          "heading": "Risks and unknowns",
+          "body": "This page is educational and does not provide dosing, self-administration instructions, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Safety and Efficacy of Ipamorelin for Management of Post-Operative Ileus",
+          "url": "https://clinicaltrials.gov/study/NCT00672074"
+        },
+        {
+          "title": "Safety and Efficacy of Ipamorelin Compared to Placebo for the Recovery of Gastrointestinal Function",
+          "url": "https://clinicaltrials.gov/study/NCT01280344"
+        },
+        {
+          "title": "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10496658/"
+        },
+        {
+          "title": "Prospective, randomized, controlled, proof-of-concept study of the Ghrelin mimetic ipamorelin for the management of postoperative ileus in bowel resection patients",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25331030/"
+        },
+        {
+          "title": "Determination of growth hormone releasing peptides metabolites in human urine after nasal administration of GHRP-1, GHRP-2, GHRP-6, Hexarelin, and Ipamorelin",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25869809/"
+        }
+      ]
+    },
+    {
+      "slug": "tesamorelin-weight-loss-context",
+      "title": "Tesamorelin has a narrow evidence lane",
+      "description": "Why tesamorelin's FDA-labeled use should not be stretched into broad weight-loss or bodybuilding claims.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "tesamorelin-hiv-lipodystrophy-abdominal-fat"
+      ],
+      "related_peptide_slugs": [
+        "tesamorelin"
+      ],
+      "sections": [
+        {
+          "heading": "The claim people usually stretch",
+          "body": "Tesamorelin is often pulled into broad conversations about fat loss. The reviewed evidence lane is narrower: FDA labeling supports reducing excess abdominal fat in adults with HIV-associated lipodystrophy."
+        },
+        {
+          "heading": "What Peptide Fact Checks publishes",
+          "body": "Peptide Fact Checks separates the labeled context from general wellness, bodybuilding, and ordinary weight-loss claims. A supported claim in one population does not automatically support a wider internet claim."
+        },
+        {
+          "heading": "What this does not cover",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, a buying recommendation, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "EGRIFTA WR prescribing information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/022505s020lbl.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "bpc-157-tendon-healing-humans-research-note",
+      "title": "BPC-157: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: BPC-157 improves tendon healing in humans.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "bpc-157-tendon-healing-humans"
+      ],
+      "related_peptide_slugs": [
+        "bpc-157"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "BPC-157 improves tendon healing in humans."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "Most cited evidence is preclinical or review-level. This starter review did not find robust controlled human tendon-healing trials or enough clinical safety data to support broad recovery claims."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Gastric pentadecapeptide body protection compound BPC 157 and its role in accelerating musculoskeletal soft tissue healing.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30915550/"
+        },
+        {
+          "title": "Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40756949/"
+        }
+      ]
+    },
+    {
+      "slug": "epitalon-longevity-humans-research-note",
+      "title": "Epitalon: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: Epitalon extends human lifespan.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "epitalon-longevity-humans"
+      ],
+      "related_peptide_slugs": [
+        "epitalon"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "Epitalon extends human lifespan."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "Cell-line and aging-marker discussions do not establish that Epitalon extends human lifespan. Public longevity claims should be treated as unsupported unless controlled human outcome evidence is attached."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Identification of the small research tetra peptide Epitalon, assumed to be a potential treatment for cancer, old age and Retinitis Pigmentosa in two illegal pharmaceutical preparations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25535022/"
+        },
+        {
+          "title": "Epitalon increases telomere length in human cell lines through telomerase upregulation or ALT activity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40908429/"
+        }
+      ]
+    },
+    {
+      "slug": "ghk-cu-wrinkle-appearance-research-note",
+      "title": "GHK-Cu: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: GHK-Cu improves skin appearance.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "ghk-cu-wrinkle-appearance"
+      ],
+      "related_peptide_slugs": [
+        "ghk-cu"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "GHK-Cu improves skin appearance."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "GHK-Cu has mechanistic and review-level support for skin-regeneration pathways, but public claims should stay formulation-specific and should not imply that every copper peptide product has proven clinical effects."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26236730/"
+        },
+        {
+          "title": "The potential of GHK as an anti-aging peptide.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35083444/"
+        }
+      ]
+    },
+    {
+      "slug": "ipamorelin-gh-release-research-note",
+      "title": "Ipamorelin: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: Ipamorelin increases growth hormone release in human volunteers.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "ipamorelin-gh-release"
+      ],
+      "related_peptide_slugs": [
+        "ipamorelin"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "Ipamorelin increases growth hormone release in human volunteers."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "A narrow human volunteer biomarker claim is supported. This does not prove body-composition, recovery, anti-aging, or self-use claims."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10496658/"
+        },
+        {
+          "title": "Structure-activity relationship for peptidic growth hormone secretagogues.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26811125/"
+        }
+      ]
+    },
+    {
+      "slug": "melanotan-ii-tanning-safety-research-note",
+      "title": "Melanotan II: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: Melanotan II is a safe tanning peptide.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "melanotan-ii-tanning-safety"
+      ],
+      "related_peptide_slugs": [
+        "melanotan-ii"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "Melanotan II is a safe tanning peptide."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "The reviewed sources raise safety and unregulated-use concerns. A blanket claim that Melanotan II is a safe tanning peptide is not supported."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Effect of an alpha-melanocyte stimulating hormone analog on penile erection and sexual desire in men with organic erectile dysfunction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11018622/"
+        },
+        {
+          "title": "Melanotan-associated melanoma in situ.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22724573/"
+        },
+        {
+          "title": "Risks of unregulated use of alpha-melanocyte-stimulating hormone analogues: a review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28266027/"
+        }
+      ]
+    },
+    {
+      "slug": "mots-c-metabolic-health-research-note",
+      "title": "MOTS-c: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: MOTS-c improves metabolic health in humans.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "mots-c-metabolic-health"
+      ],
+      "related_peptide_slugs": [
+        "mots-c"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "MOTS-c improves metabolic health in humans."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "MOTS-c has interesting metabolic and mitochondrial biology, but this starter review found mostly preclinical or indirect evidence for broad human metabolic-health claims."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "MOTS-c peptide regulates adipose homeostasis to prevent ovariectomy-induced metabolic dysfunction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30725119/"
+        },
+        {
+          "title": "The mitochondrial-derived peptide MOTS-c relieves hyperglycemia and insulin resistance in gestational diabetes mellitus.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34798268/"
+        }
+      ]
+    },
+    {
+      "slug": "semax-focus-humans-research-note",
+      "title": "Semax: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: Semax improves focus in humans.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "semax-focus-humans"
+      ],
+      "related_peptide_slugs": [
+        "semax"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "Semax improves focus in humans."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "The sources found for this starter review were animal or mechanistic studies, not strong evidence that Semax improves focus in healthy humans."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Semax, an analogue of adrenocorticotropin (4-10), binds specifically and increases levels of brain-derived neurotrophic factor protein in rat basal forebrain.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16635254/"
+        },
+        {
+          "title": "Semax, synthetic ACTH(4-10) analogue, attenuates behavioural and neurochemical alterations following early-life fluvoxamine exposure in white rats.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33418449/"
+        }
+      ]
+    },
+    {
+      "slug": "sermorelin-gh-stimulation-research-note",
+      "title": "Sermorelin: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: Sermorelin stimulates growth hormone release in humans.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "sermorelin-gh-stimulation"
+      ],
+      "related_peptide_slugs": [
+        "sermorelin"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "Sermorelin stimulates growth hormone release in humans."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "A narrow growth-hormone stimulation claim is supported in endocrine context. It should not be stretched into broad anti-aging, body-composition, or protocol claims."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sermorelin: a better approach to management of adult-onset growth hormone insufficiency?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18046908/"
+        },
+        {
+          "title": "Growth hormone releasing hormone.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2429796/"
+        }
+      ]
+    },
+    {
+      "slug": "tb-500-soft-tissue-recovery-humans-research-note",
+      "title": "TB-500: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: TB-500 speeds soft tissue recovery in humans.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "tb-500-soft-tissue-recovery-humans"
+      ],
+      "related_peptide_slugs": [
+        "tb-500"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "TB-500 speeds soft tissue recovery in humans."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "The available evidence found here is mostly about thymosin beta-4 biology and clinical exploration, not direct proof that consumer TB-500 products speed soft-tissue recovery in humans."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Thymosin beta-4: a multi-functional regenerative peptide. Basic properties and clinical applications.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22074294/"
+        },
+        {
+          "title": "Thymosin beta 4 and the eye: the journey from bench to bedside.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30063853/"
+        }
+      ]
+    },
+    {
+      "slug": "tesamorelin-general-weight-loss-research-note",
+      "title": "Tesamorelin: what the evidence check says",
+      "description": "A plain-English research note for the reviewed claim: Tesamorelin is proven for general weight loss.",
+      "category": "research note",
+      "published_at": "2026-07-01",
+      "last_reviewed": "2026-07-01",
+      "related_claim_slugs": [
+        "tesamorelin-general-weight-loss"
+      ],
+      "related_peptide_slugs": [
+        "tesamorelin"
+      ],
+      "sections": [
+        {
+          "heading": "What was reviewed",
+          "body": "Tesamorelin is proven for general weight loss."
+        },
+        {
+          "heading": "What the evidence check says",
+          "body": "Tesamorelin evidence and labeling support a narrow HIV-associated lipodystrophy context. General weight-loss claims are misleading because the prescribing information says it is not indicated for weight-loss management."
+        },
+        {
+          "heading": "What this does not mean",
+          "body": "This note is educational. It does not provide dosing guidance, protocols, buying advice, or personalized medical advice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Effects of tesamorelin, a growth hormone-releasing factor, in HIV-infected patients with abdominal fat accumulation: a randomized placebo-controlled trial with a safety extension.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20101189/"
+        },
+        {
+          "title": "Effects of tesamorelin (TH9507), a growth hormone-releasing factor analog, in human immunodeficiency virus-infected patients with excess abdominal fat: a pooled analysis of two multicenter, double-blind placebo-controlled phase 3 trials with safety extension data.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20554713/"
+        },
+        {
+          "title": "EGRIFTA SV prescribing information",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/022505s012s013lbl.pdf"
+        }
+      ]
+    }
+  ]
+}

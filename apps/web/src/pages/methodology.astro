@@ -1,25 +1,51 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import {breadcrumbJsonLd, webpageJsonLd} from "../lib/seo";
+
+const title = "Evidence grading methodology";
+const description =
+  "How Peptide Fact Checks grades peptide claims, separates evidence quality from hype, and applies human review gates for higher-risk topics.";
 ---
 
-<BaseLayout title="Evidence Grading Methodology" description="How PeptideCheck grades peptide claims.">
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title,
+      description,
+      path: "/methodology",
+      type: "Article",
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Methodology", path: "/methodology"},
+    ]),
+  ]}
+>
   <main class="mx-auto max-w-5xl px-4 py-12 md:px-8">
     <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Methodology</p>
-    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">How claims are graded</h1>
+    <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">How claims are graded</h1>
     <div class="pc-prose mt-10">
-      <p>Every viral claim is reduced to an atomic claim before evidence review. Public claims require a verdict, evidence grade, source list, approval timestamp, and last-reviewed date.</p>
+      <p>
+        Peptide claims spread fast because they usually sound specific enough to be convincing and broad enough to apply to almost anyone. Peptide Fact Checks reviews the exact claim as written, then grades the evidence behind that claim only.
+      </p>
+      <p>
+        Public evidence checks require a verdict, grade, source list, and last-reviewed date. High-risk claims involving disease treatment, dosing, injections, legal status, or vendor accusations require human approval before publication.
+      </p>
       <h2 class="mt-10 text-2xl font-semibold">Grades</h2>
       <ul>
         <li>A: Strong human clinical or approved-label evidence for the exact claim context.</li>
-        <li>B: Limited human evidence.</li>
-        <li>C: Animal, in vitro, or mechanistic evidence only.</li>
+        <li>B: Limited or early human evidence that still needs narrower interpretation.</li>
+        <li>C: Animal, in vitro, or mechanistic evidence without solid human confirmation.</li>
         <li>D: Anecdotal, influencer, vendor, or insufficient evidence only.</li>
-        <li>F: Contradicted, misleading, unsafe, or unsupported.</li>
-        <li>R: Regulatory concern or restricted claim.</li>
+        <li>F: Contradicted, misleading, unsafe, or unsupported in the reviewed context.</li>
+        <li>R: Regulatory concern, restricted claim, or claim that needs extra caution before public interpretation.</li>
       </ul>
       <h2 class="mt-10 text-2xl font-semibold">Publishing gates</h2>
-      <p>High-risk health, legal, regulatory, dosing, route, and vendor claims require human approval. Dosing and self-administration instructions are excluded from public content.</p>
+      <p>
+        Peptide Fact Checks does not publish dosing guidance, self-administration instructions, protocols, or personalized medical advice. Affiliate availability, sponsorship, or commission rate does not determine a verdict or evidence grade.
+      </p>
     </div>
   </main>
 </BaseLayout>
-

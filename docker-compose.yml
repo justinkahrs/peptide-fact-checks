@@ -109,6 +109,11 @@ services:
       GENERIC_TIMEZONE: America/Detroit
       WORKFLOW_API_BASE_URL: http://web:4321
       WORKFLOW_API_KEY: ${WORKFLOW_API_KEY:-change-me-webhook-key}
+      PEPTIDECHECK_DISCOVERY_LIMIT: ${PEPTIDECHECK_DISCOVERY_LIMIT:-5}
+      PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES: ${PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES:-true}
+      PEPTIDECHECK_EMERGING_SOURCE_LIMIT: ${PEPTIDECHECK_EMERGING_SOURCE_LIMIT:-25}
+      PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT: ${PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT:-25}
+      PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS: ${PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS:-true}
       VIDEO_WORKER_URL: http://video-worker:4100
       MIXPOST_API_URL: ${MIXPOST_API_URL:-http://mixpost:80}
       MIXPOST_API_TOKEN: ${MIXPOST_API_TOKEN:-}
@@ -130,9 +135,13 @@ services:
       HOST: 0.0.0.0
       PORT: 4321
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://peptidefactchecks.com}
-      PUBLIC_BRAND_NAME: ${PUBLIC_BRAND_NAME:-PeptideCheck}
-      DATABASE_URL: ${DATABASE_URL:-postgres://peptidecheck:change-me-postgres@postgres:5432/peptidecheck}
+      PUBLIC_BRAND_NAME: ${PUBLIC_BRAND_NAME:-Peptide Fact Checks}
+      DATABASE_URL: postgres://${POSTGRES_USER:-peptidecheck}:${POSTGRES_PASSWORD:-change-me-postgres}@postgres:5432/${POSTGRES_DB:-peptidecheck}
       WORKFLOW_API_KEY: ${WORKFLOW_API_KEY:-change-me-webhook-key}
+      PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES: ${PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES:-true}
+      PEPTIDECHECK_EMERGING_SOURCE_LIMIT: ${PEPTIDECHECK_EMERGING_SOURCE_LIMIT:-25}
+      PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT: ${PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT:-25}
+      PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS: ${PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS:-true}
       VIDEO_WORKER_URL: ${VIDEO_WORKER_URL:-http://video-worker:4100}
       MIXPOST_API_URL: ${MIXPOST_API_URL:-http://mixpost:80}
       MIXPOST_API_TOKEN: ${MIXPOST_API_TOKEN:-}
@@ -150,7 +159,7 @@ services:
       - "4100:4100"
     environment:
       PORT: 4100
-      DATABASE_URL: ${DATABASE_URL:-postgres://peptidecheck:change-me-postgres@postgres:5432/peptidecheck}
+      DATABASE_URL: postgres://${POSTGRES_USER:-peptidecheck}:${POSTGRES_PASSWORD:-change-me-postgres}@postgres:5432/${POSTGRES_DB:-peptidecheck}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://peptidefactchecks.com}
       RENDER_OUTPUT_DIR: /renders
     volumes:
@@ -166,7 +175,7 @@ services:
     ports:
       - "3001:3000"
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgres://peptidecheck:change-me-postgres@postgres:5432/peptidecheck}
+      DATABASE_URL: postgres://${POSTGRES_USER:-peptidecheck}:${POSTGRES_PASSWORD:-change-me-postgres}@postgres:5432/${POSTGRES_DB:-peptidecheck}
       DATABASE_TYPE: postgresql
       HASH_SALT: ${UMAMI_HASH_SALT:-replace-with-random-salt}
 
@@ -257,4 +266,3 @@ volumes:
   mixpost_storage:
   mixpost_mysql_data:
   mixpost_redis_data:
-

@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {breadcrumbJsonLd, webpageJsonLd} from "../lib/seo";
+
+const title = "Terms of use";
+const description =
+  "Peptide Fact Checks terms for educational content, evidence grades, affiliate links, and no-medical-advice boundaries.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title,
+      description,
+      path: "/terms",
+      type: "Article",
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Terms", path: "/terms"},
+    ]),
+  ]}
+>
+  <main class="mx-auto max-w-5xl px-4 py-12 md:px-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Terms</p>
+    <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">Terms of use</h1>
+    <div class="pc-prose mt-10">
+      <p>
+        Peptide Fact Checks publishes educational evidence checks for peptide-related claims. By using the site, you agree to use the information for general education and independent research only.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">No medical advice</h2>
+      <p>
+        Peptide Fact Checks does not provide dosing guidance, protocols, diagnosis, treatment recommendations, or personalized medical advice. Talk with a licensed clinician about personal medical decisions.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">Evidence grades</h2>
+      <p>
+        Grades apply only to the exact claim reviewed on a page. They may change as new evidence, regulatory information, or source corrections become available.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">Affiliate links</h2>
+      <p>
+        Some links may be affiliate links. Affiliate availability does not control Peptide Fact Checks verdicts, evidence grades, or vendor transparency notes.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">Use limits</h2>
+      <p>
+        Do not use Peptide Fact Checks content to market unsafe, unsupported, illegal, or misleading peptide claims.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

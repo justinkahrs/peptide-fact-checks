@@ -1,10 +1,14 @@
 ---
 const navItems = [
-  {href: "/peptides/tesamorelin", label: "Peptides"},
-  {href: "/claims/tesamorelin-hiv-lipodystrophy-abdominal-fat", label: "Claims"},
-  {href: "/vendors/transparent-testing-lab-index", label: "Vendors"},
+  {href: "/claims", label: "Evidence checks"},
+  {href: "/peptides", label: "Peptides"},
+  {href: "/posts", label: "Research notes"},
+  {href: "/best/peptide-testing-checklist", label: "Red flags"},
   {href: "/methodology", label: "Methodology"},
 ];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <header class="border-b border-[var(--pc-line)] bg-[rgba(247,248,244,0.86)] backdrop-blur">
@@ -12,17 +16,25 @@ const navItems = [
     <a href="/" class="group inline-flex items-center gap-3">
       <span class="grid size-10 place-items-center border border-zinc-900 bg-zinc-950 text-sm font-semibold text-white">PC</span>
       <span>
-        <span class="block text-lg font-semibold tracking-tight">PeptideCheck</span>
-        <span class="block text-xs uppercase tracking-[0.16em] text-zinc-500">Claims graded by evidence</span>
+        <span class="block text-lg font-semibold">Peptide Fact Checks</span>
+        <span class="block text-xs uppercase tracking-[0.16em] text-zinc-500">Evidence before hype</span>
       </span>
     </a>
     <nav class="flex flex-wrap gap-2 text-sm text-zinc-700">
       {navItems.map((item) => (
-        <a class="border border-transparent px-3 py-2 transition hover:border-zinc-300 hover:bg-white active:translate-y-px" href={item.href}>
+        <a
+          class:list={[
+            "border px-3 py-2 transition hover:border-zinc-300 hover:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:ring-offset-2 focus:ring-offset-[var(--pc-bg)] active:translate-y-px",
+            isActive(item.href)
+              ? "border-zinc-300 bg-white text-zinc-950"
+              : "border-transparent text-zinc-700",
+          ]}
+          href={item.href}
+          aria-current={isActive(item.href) ? "page" : undefined}
+        >
           {item.label}
         </a>
       ))}
     </nav>
   </div>
 </header>
-

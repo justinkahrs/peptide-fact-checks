@@ -2,61 +2,86 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClaimRow from "../components/ClaimRow.astro";
 import GradeBadge from "../components/GradeBadge.astro";
-import {getPeptides, getPublishedClaims, getVendors} from "../lib/data";
+import {getArticles, getPeptides, getPublishedClaims, getVendors} from "../lib/data";
+import {
+  organizationJsonLd,
+  webpageJsonLd,
+  websiteJsonLd,
+} from "../lib/seo";
 
-const [peptides, claims, vendors] = await Promise.all([
+const [peptides, claims, vendors, articles] = await Promise.all([
   getPeptides(),
   getPublishedClaims(),
   getVendors(),
+  getArticles(),
 ]);
+
+const description =
+  "Peptide Fact Checks helps skeptical biohackers check peptide claims against evidence, regulatory context, and vendor transparency before trusting the hype.";
 ---
 
-<BaseLayout title="PeptideCheck" description="Peptide claims, graded by evidence.">
+<BaseLayout
+  title="Peptide Fact Checks"
+  description={description}
+  jsonLd={[
+    organizationJsonLd(),
+    websiteJsonLd(),
+    webpageJsonLd({
+      title: "Peptide Fact Checks",
+      description,
+      path: "/",
+    }),
+  ]}
+>
   <main>
     <section class="pc-fine-grid border-b border-[var(--pc-line)]">
       <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.25fr_0.75fr] md:px-8 md:py-20">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Evidence-first peptide intelligence</p>
-          <h1 class="mt-5 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight text-zinc-950 md:text-6xl">
-            Peptide claims, graded by evidence.
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Evidence before peptide hype</p>
+          <h1 class="mt-5 max-w-4xl text-4xl font-semibold leading-[1.04] text-zinc-950 md:text-6xl">
+            Check peptide claims before hype becomes a health decision.
           </h1>
           <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-            PeptideCheck turns social hype, vendor claims, and regulatory updates into reviewed claim cards with evidence grades, source links, risk flags, and disclosure controls.
+            Peptide Fact Checks reviews the exact claims spreading through biohacker circles, vendor pages, and social feeds. We show the grade, the source trail, the regulatory context, and what the evidence does not prove.
+          </p>
+          <p class="mt-4 max-w-2xl text-sm leading-6 text-zinc-600">
+            Educational only. No dosing guidance, protocols, or personalized medical advice.
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a class="border border-zinc-950 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:translate-y-px" href="/claims/tesamorelin-hiv-lipodystrophy-abdominal-fat">
-              View Evidence Card
+            <a class="border border-zinc-950 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:translate-y-px" href="/claims">
+              Browse evidence checks
             </a>
             <a class="border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:border-zinc-950 active:translate-y-px" href="/best/peptide-testing-checklist">
-              Red Flag Checklist
+              Get the red flag checklist
             </a>
           </div>
         </div>
-        <aside class="bg-white p-5 shadow-[0_24px_60px_-38px_rgba(22,26,24,0.6)]">
-          <div class="border border-[var(--pc-line)] p-5">
-            <div class="flex items-center justify-between gap-4">
-              <p class="text-sm uppercase tracking-[0.14em] text-zinc-500">Internal Alpha</p>
-              <GradeBadge grade="A" />
-            </div>
-            <h2 class="mt-8 text-2xl font-semibold tracking-tight">Tesamorelin labeled-context check</h2>
-            <p class="mt-3 text-sm leading-6 text-zinc-600">
-              Supported in a narrow FDA-labeled context. Not a general weight-loss claim. This sample proves the end-to-end claim page, evidence list, disclosure, and video draft path.
-            </p>
-            <dl class="mt-8 grid grid-cols-3 gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] text-center">
-              <div class="bg-white p-4">
-                <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Peptides</dt>
-                <dd class="mt-2 text-2xl font-semibold">{peptides.length}</dd>
-              </div>
-              <div class="bg-white p-4">
-                <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Claims</dt>
-                <dd class="mt-2 text-2xl font-semibold">{claims.length}</dd>
-              </div>
-              <div class="bg-white p-4">
-                <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Vendors</dt>
-                <dd class="mt-2 text-2xl font-semibold">{vendors.length}</dd>
-              </div>
-            </dl>
+        <aside class="border border-[var(--pc-line)] bg-white p-6 shadow-[0_24px_60px_-42px_rgba(22,26,24,0.5)]">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-sm uppercase tracking-[0.14em] text-zinc-500">Featured evidence check</p>
+            <GradeBadge grade="A" />
           </div>
+          <h2 class="mt-8 text-2xl font-semibold">Tesamorelin is not a general weight-loss shortcut</h2>
+          <p class="mt-3 text-sm leading-6 text-zinc-600">
+            The evidence supports a narrow FDA-labeled context for adults with HIV-associated lipodystrophy. That is different from the broader weight-loss claims often repeated online.
+          </p>
+          <a class="mt-6 inline-block text-sm font-semibold text-[var(--pc-accent)]" href="/claims/tesamorelin-hiv-lipodystrophy-abdominal-fat">
+            Read the evidence check
+          </a>
+          <dl class="mt-8 grid grid-cols-3 gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] text-center">
+            <div class="bg-white p-4">
+              <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Peptides</dt>
+              <dd class="mt-2 text-2xl font-semibold">{peptides.length}</dd>
+            </div>
+            <div class="bg-white p-4">
+              <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Checks</dt>
+              <dd class="mt-2 text-2xl font-semibold">{claims.length}</dd>
+            </div>
+            <div class="bg-white p-4">
+              <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Signals</dt>
+              <dd class="mt-2 text-2xl font-semibold">{vendors.length}</dd>
+            </div>
+          </dl>
         </aside>
       </div>
     </section>
@@ -64,8 +89,11 @@ const [peptides, claims, vendors] = await Promise.all([
     <section class="mx-auto max-w-7xl px-4 py-14 md:px-8">
       <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr]">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Published evidence cards</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-zinc-950">Reviewed claims</h2>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Start with the exact claim</p>
+          <h2 class="mt-3 text-3xl font-semibold text-zinc-950">Reviewed evidence checks</h2>
+          <p class="mt-4 text-sm leading-6 text-zinc-600">
+            Each page grades one claim as written, then shows the sources and limits behind the verdict.
+          </p>
         </div>
         <div>
           {claims.map((claim) => <ClaimRow claim={claim} />)}
@@ -73,11 +101,34 @@ const [peptides, claims, vendors] = await Promise.all([
       </div>
     </section>
 
+    {articles.length > 0 && (
+      <section class="border-y border-[var(--pc-line)] bg-white">
+        <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 md:grid-cols-[0.7fr_1.3fr] md:px-8">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Research notes</p>
+            <h2 class="mt-3 text-3xl font-semibold text-zinc-950">Latest database-to-post update</h2>
+          </div>
+          <div class="grid gap-px border border-[var(--pc-line)] bg-[var(--pc-line)]">
+            {articles.slice(0, 2).map((article) => (
+              <a class="bg-white p-5 transition hover:bg-[var(--pc-bg)] active:translate-y-px" href={`/posts/${article.slug}`}>
+                <span class="block text-xs uppercase tracking-[0.14em] text-zinc-500">{article.category}</span>
+                <span class="mt-3 block text-2xl font-semibold text-zinc-950">{article.title}</span>
+                <span class="mt-3 block text-sm leading-6 text-zinc-600">{article.description}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
     <section class="border-y border-[var(--pc-line)] bg-white">
       <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 md:grid-cols-[1fr_1fr] md:px-8">
         <div>
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">MVP peptide database</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight">Launch peptide records</h2>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Peptides people are asking about</p>
+          <h2 class="mt-3 text-3xl font-semibold">Evidence profiles</h2>
+          <p class="mt-4 max-w-xl text-sm leading-6 text-zinc-600">
+            Browse common peptide topics, then drill into the claims that have completed evidence review.
+          </p>
         </div>
         <div class="grid grid-cols-2 gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] md:grid-cols-3">
           {peptides.slice(0, 10).map((peptide) => (
@@ -94,9 +145,9 @@ const [peptides, claims, vendors] = await Promise.all([
       <div class="grid gap-8 md:grid-cols-[1fr_1fr] md:items-start">
         <div>
           <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Newsletter</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-tight">The Peptide Buyer Red Flag Checklist</h2>
+          <h2 class="mt-3 text-3xl font-semibold">The Peptide Buyer Red Flag Checklist</h2>
           <p class="mt-4 max-w-xl text-zinc-600">
-            A concise lead magnet covering vendor claims, COAs, research-use-only language, anecdotes, clinician questions, fake certainty, and affiliate disclosure.
+            A short, practical checklist for spotting overconfident claims, weak COAs, research-use-only sleight of hand, and undisclosed incentives.
           </p>
         </div>
         <form class="grid gap-3 border border-[var(--pc-line)] bg-white p-5" method="post" action="/api/newsletter">
@@ -113,4 +164,3 @@ const [peptides, claims, vendors] = await Promise.all([
     </section>
   </main>
 </BaseLayout>
-

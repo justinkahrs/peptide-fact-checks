@@ -1,0 +1,108 @@
+name: Validate Static Content PR
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+    paths:
+      - apps/web/src/content/public-data.json
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: static-content-pr-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'peptide-fact-checks/content-') &&
+      github.event.pull_request.base.ref == 'main' &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Confirm content-only change
+        run: |
+          set -euo pipefail
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          changed="$(git diff --name-only --diff-filter=ACMRT "origin/${{ github.base_ref }}"...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "apps/web/src/content/public-data.json"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate static content bundle
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = "apps/web/src/content/public-data.json";
+          const data = JSON.parse(fs.readFileSync(path, "utf8"));
+          const requiredArrays = ["peptides", "claims", "vendors", "articles"];
+          const grades = new Set(["A", "B", "C", "D", "F", "R"]);
+
+          const assert = (condition, message) => {
+            if (!condition) throw new Error(message);
+          };
+
+          assert(data.version === 1, "Expected content bundle version 1.");
+          assert(!Number.isNaN(Date.parse(data.generated_at)), "generated_at must be an ISO date.");
+          for (const key of requiredArrays) {
+            assert(Array.isArray(data[key]), `${key} must be an array.`);
+          }
+
+          const claimSlugs = new Set();
+          for (const claim of data.claims) {
+            assert(typeof claim.slug === "string" && claim.slug.length > 0, "Every claim needs a slug.");
+            assert(!claimSlugs.has(claim.slug), `Duplicate claim slug: ${claim.slug}`);
+            claimSlugs.add(claim.slug);
+            assert(typeof claim.peptide_slug === "string" && claim.peptide_slug.length > 0, `${claim.slug} needs peptide_slug.`);
+            assert(typeof claim.claim_text === "string" && claim.claim_text.length > 0, `${claim.slug} needs claim_text.`);
+            assert(grades.has(claim.evidence_grade), `${claim.slug} has invalid evidence_grade.`);
+            assert(typeof claim.verdict === "string" && claim.verdict.length > 0, `${claim.slug} needs verdict.`);
+            assert(!Number.isNaN(Date.parse(claim.last_reviewed)), `${claim.slug} needs last_reviewed date.`);
+            assert(Array.isArray(claim.evidence) && claim.evidence.length > 0, `${claim.slug} needs at least one evidence item.`);
+            for (const item of claim.evidence) {
+              assert(typeof item.title === "string" && item.title.length > 0, `${claim.slug} evidence item needs title.`);
+              assert(typeof item.url === "string" && /^https?:\/\//.test(item.url), `${claim.slug} evidence item needs URL.`);
+            }
+          }
+
+          for (const article of data.articles) {
+            assert(typeof article.slug === "string" && article.slug.length > 0, "Every article needs a slug.");
+            assert(Array.isArray(article.related_claim_slugs), `${article.slug} needs related_claim_slugs.`);
+            for (const slug of article.related_claim_slugs) {
+              assert(claimSlugs.has(slug), `${article.slug} references unknown claim ${slug}.`);
+            }
+          }
+
+          console.log(`Validated ${data.claims.length} claims, ${data.peptides.length} peptides, and ${data.articles.length} articles.`);
+          NODE
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build static Vercel artifact
+        run: npm run build:vercel

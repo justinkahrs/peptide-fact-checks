@@ -1,7 +1,12 @@
-import "dotenv/config";
+import {config as loadEnv} from "dotenv";
 import {readdir, readFile} from "node:fs/promises";
-import {join, resolve} from "node:path";
+import {dirname, join, resolve} from "node:path";
+import {fileURLToPath} from "node:url";
 import pg from "pg";
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(scriptDir, "../../..");
+loadEnv({path: resolve(repoRoot, ".env")});
 
 const folderName = process.argv[2];
 
@@ -13,7 +18,7 @@ const databaseUrl =
   process.env.DATABASE_URL ??
   `postgres://${process.env.POSTGRES_USER ?? "peptidecheck"}:${process.env.POSTGRES_PASSWORD ?? "change-me-postgres"}@localhost:5432/${process.env.POSTGRES_DB ?? "peptidecheck"}`;
 
-const folder = resolve(new URL("..", import.meta.url).pathname, folderName);
+const folder = resolve(scriptDir, "..", folderName);
 const files = (await readdir(folder)).filter((file) => file.endsWith(".sql")).sort();
 
 if (files.length === 0) {
@@ -33,4 +38,3 @@ try {
 } finally {
   await client.end();
 }
-

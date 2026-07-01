@@ -1,8 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClaimRow from "../../components/ClaimRow.astro";
-import {getClaimsForPeptide, getPeptideBySlug} from "../../lib/data";
+import {getClaimsForPeptide, getPeptideBySlug, getPeptides} from "../../lib/data";
 import {formatDate} from "../../lib/format";
+import {breadcrumbJsonLd, formatMetaDate, webpageJsonLd} from "../../lib/seo";
+
+export const prerender = true;
+
+export const getStaticPaths = async () => {
+  const peptides = await getPeptides();
+  return peptides.map((peptide) => ({params: {slug: peptide.slug}}));
+};
 
 const peptide = await getPeptideBySlug(Astro.params.slug ?? "");
 
@@ -11,14 +19,35 @@ if (!peptide) {
 }
 
 const claims = await getClaimsForPeptide(peptide.slug);
+const commonClaims = Array.isArray(peptide.common_claims) ? peptide.common_claims : [];
+const pageTitle = `${peptide.name} peptide evidence profile`;
+const description = `Evidence profile for ${peptide.name}: common claims, reviewed evidence checks, regulatory context, and safety notes.`;
+const path = `/peptides/${peptide.slug}`;
 ---
 
-<BaseLayout title={`${peptide.name} Evidence Page`} description={`Evidence and claim database page for ${peptide.name}.`}>
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title: pageTitle,
+      description,
+      path,
+      type: "Article",
+      dateModified: formatMetaDate(peptide.last_reviewed),
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Peptides", path: "/peptides"},
+      {name: peptide.name, path},
+    ]),
+  ]}
+>
   <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
     <section class="grid gap-10 border-b border-[var(--pc-line)] pb-10 md:grid-cols-[1.15fr_0.85fr]">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Peptide evidence page</p>
-        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">{peptide.name}</h1>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Peptide evidence profile</p>
+        <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">{peptide.name}</h1>
         <p class="mt-5 max-w-2xl text-lg leading-8 text-zinc-600">{peptide.evidence_summary}</p>
       </div>
       <dl class="grid gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] text-sm">
@@ -27,11 +56,15 @@ const claims = await getClaimsForPeptide(peptide.slug);
           <dd class="font-medium text-zinc-950">{peptide.category}</dd>
         </div>
         <div class="grid grid-cols-[0.7fr_1.3fr] bg-white p-4">
-          <dt class="text-zinc-500">Last reviewed</dt>
+          <dt class="text-zinc-500">Profile status</dt>
+          <dd class="font-medium text-zinc-950">{peptide.status}</dd>
+        </div>
+        <div class="grid grid-cols-[0.7fr_1.3fr] bg-white p-4">
+          <dt class="text-zinc-500">Last evidence check</dt>
           <dd class="font-medium text-zinc-950">{formatDate(peptide.last_reviewed)}</dd>
         </div>
         <div class="grid grid-cols-[0.7fr_1.3fr] bg-white p-4">
-          <dt class="text-zinc-500">Published claims</dt>
+          <dt class="text-zinc-500">Reviewed checks</dt>
           <dd class="font-medium text-zinc-950">{peptide.published_claim_count ?? claims.length}</dd>
         </div>
       </dl>
@@ -39,15 +72,20 @@ const claims = await getClaimsForPeptide(peptide.slug);
 
     <section class="grid gap-10 py-12 md:grid-cols-[0.72fr_1.28fr]">
       <div>
-        <h2 class="text-2xl font-semibold tracking-tight">Claim database</h2>
+        <h2 class="text-2xl font-semibold">Claims people make</h2>
         <p class="mt-3 text-sm leading-6 text-zinc-600">
-          Public claims require a grade, verdict, source list, approval timestamp, and last-reviewed date.
+          Peptide Fact Checks reviews narrow claims one at a time. A claim only becomes public when it has a grade, verdict, source list, and last-reviewed date.
         </p>
+        {commonClaims.length > 0 && (
+          <ul class="mt-5 grid gap-2 text-sm text-zinc-700">
+            {commonClaims.map((item) => <li class="border-l border-[var(--pc-line)] pl-3">{item}</li>)}
+          </ul>
+        )}
       </div>
       <div>
         {claims.length ? claims.map((claim) => <ClaimRow claim={claim} />) : (
           <div class="border border-[var(--pc-line)] bg-white p-6 text-sm text-zinc-600">
-            No public claims have completed review for this peptide yet.
+            No reviewed evidence checks are public for this peptide yet. Use the notes below to spot claims that deserve extra scrutiny.
           </div>
         )}
       </div>
@@ -55,14 +93,13 @@ const claims = await getClaimsForPeptide(peptide.slug);
 
     <section class="grid gap-6 border-t border-[var(--pc-line)] pt-10 md:grid-cols-2">
       <div>
-        <h2 class="text-2xl font-semibold tracking-tight">Regulatory notes</h2>
+        <h2 class="text-2xl font-semibold">Regulatory context</h2>
         <p class="mt-3 leading-7 text-zinc-600">{peptide.regulatory_notes}</p>
       </div>
       <div>
-        <h2 class="text-2xl font-semibold tracking-tight">Safety notes</h2>
+        <h2 class="text-2xl font-semibold">What to watch</h2>
         <p class="mt-3 leading-7 text-zinc-600">{peptide.safety_notes}</p>
       </div>
     </section>
   </main>
 </BaseLayout>
-

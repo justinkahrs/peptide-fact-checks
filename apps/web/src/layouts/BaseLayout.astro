@@ -1,20 +1,30 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import {defaultDescription, siteName, siteUrl, type JsonLd} from "../lib/seo";
 import "../styles/global.css";
 
 type Props = {
   title: string;
   description?: string;
+  canonicalPath?: string;
+  robots?: string;
+  ogType?: "website" | "article";
+  jsonLd?: JsonLd | JsonLd[];
 };
 
 const {
   title,
-  description = "Peptide claims, graded by evidence.",
+  description = defaultDescription,
+  canonicalPath,
+  robots,
+  ogType = "website",
+  jsonLd,
 } = Astro.props;
 
-const siteTitle = title.includes("PeptideCheck") ? title : `${title} | PeptideCheck`;
-const canonical = new URL(Astro.url.pathname, import.meta.env.PUBLIC_SITE_URL ?? "https://peptidefactchecks.com");
+const pageTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, siteUrl);
+const structuredData = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 ---
 
 <!doctype html>
@@ -22,18 +32,28 @@ const canonical = new URL(Astro.url.pathname, import.meta.env.PUBLIC_SITE_URL ??
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{siteTitle}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <link rel="canonical" href={canonical.toString()} />
-    <meta property="og:title" content={siteTitle} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical.toString()} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {structuredData.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <Header />
-    <slot />
+    <div id="content">
+      <slot />
+    </div>
     <Footer />
   </body>
 </html>
-

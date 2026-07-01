@@ -1,9 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GradeBadge from "../../components/GradeBadge.astro";
-import {getClaimBySlug} from "../../lib/data";
-import {fallbackDisclosure} from "../../lib/fallback";
+import {getClaimBySlug, getDisclosure, getPublishedClaims} from "../../lib/data";
 import {formatDate, titleCase} from "../../lib/format";
+import {breadcrumbJsonLd, formatMetaDate, webpageJsonLd} from "../../lib/seo";
+
+export const prerender = true;
+
+export const getStaticPaths = async () => {
+  const claims = await getPublishedClaims();
+  return claims.map((claim) => ({params: {slug: claim.slug}}));
+};
 
 const claim = await getClaimBySlug(Astro.params.slug ?? "");
 
@@ -12,9 +19,31 @@ if (!claim) {
 }
 
 const evidence = Array.isArray(claim.evidence) ? claim.evidence : [];
+const disclosure = await getDisclosure();
+const pageTitle = `${claim.peptide_name}: evidence check`;
+const description = `${claim.peptide_name} evidence check for this exact claim: ${claim.claim_text}`;
+const path = `/claims/${claim.slug}`;
 ---
 
-<BaseLayout title={`${claim.peptide_name} Evidence Check`} description={claim.claim_text}>
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  ogType="article"
+  jsonLd={[
+    webpageJsonLd({
+      title: pageTitle,
+      description,
+      path,
+      type: "Article",
+      dateModified: formatMetaDate(claim.last_reviewed),
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Evidence checks", path: "/claims"},
+      {name: claim.peptide_name, path},
+    ]),
+  ]}
+>
   <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
     <div class="grid gap-10 md:grid-cols-[0.72fr_1.28fr]">
       <aside class="md:sticky md:top-6">
@@ -42,50 +71,57 @@ const evidence = Array.isArray(claim.evidence) ? claim.evidence : [];
 
       <article>
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">
-          {claim.peptide_name} claim page
+          {claim.peptide_name} evidence check
         </p>
-        <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-zinc-950 md:text-5xl">
+        <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-zinc-950 md:text-5xl">
           {claim.claim_text}
         </h1>
         <div class="pc-prose mt-8 max-w-3xl">
           <h2 class="text-2xl font-semibold">Verdict</h2>
-          <p>{titleCase(claim.verdict)}. {claim.reviewer_notes}</p>
-
-          <h2 class="mt-10 text-2xl font-semibold">Claim</h2>
-          <p>{claim.claim_text}</p>
-
-          <h2 class="mt-10 text-2xl font-semibold">What the Evidence Shows</h2>
           <p>
-            This page only supports the reviewed claim as written. It does not provide dosing, self-administration instructions, or personal medical advice.
+            {titleCase(claim.verdict)} with an evidence grade of {claim.evidence_grade}. {claim.reviewer_notes}
           </p>
 
-          <h2 class="mt-10 text-2xl font-semibold">Human Evidence</h2>
+          <h2 class="mt-10 text-2xl font-semibold">What this means</h2>
           <p>
-            Evidence is shown below by source type and quality score. Broader uses require separate claim-level review.
+            This grade applies only to the claim on this page, including the stated population and outcome. A supported claim in one context should not be stretched into a broader peptide promise.
+          </p>
+
+          <h2 class="mt-10 text-2xl font-semibold">What this does not mean</h2>
+          <p>
+            This page is not dosing guidance, a protocol, a recommendation to buy or use a product, or personal medical advice. High-risk claims need narrow wording, source links, and human review before publication.
+          </p>
+
+          <h2 class="mt-10 text-2xl font-semibold">Source trail</h2>
+          <p>
+            Evidence is listed by source type so you can see whether the claim rests on labeling, human studies, preclinical work, anecdotes, or vendor language.
           </p>
         </div>
 
         <section class="mt-10 border-t border-[var(--pc-line)]">
-          {evidence.map((item) => (
+          {evidence.length ? evidence.map((item) => (
             <div class="grid gap-3 border-b border-[var(--pc-line)] py-5 md:grid-cols-[1fr_auto]">
               <div>
                 <h3 class="font-semibold text-zinc-950">{item.title}</h3>
                 <p class="mt-2 text-sm leading-6 text-zinc-600">{item.summary}</p>
-                <a class="mt-3 inline-block text-sm font-medium text-[var(--pc-accent)]" href={item.url} rel="nofollow noopener" target="_blank">
-                  Source
+                <a class="mt-3 inline-block text-sm font-medium text-[var(--pc-accent)]" href={item.url} rel="noopener" target="_blank">
+                  Open source
                 </a>
               </div>
               <div class="text-sm text-zinc-500">{titleCase(item.source_type)}</div>
             </div>
-          ))}
+          )) : (
+            <div class="border-b border-[var(--pc-line)] py-5 text-sm leading-6 text-zinc-600">
+              No public source list is available for this claim yet.
+            </div>
+          )}
         </section>
 
         <section class="mt-10 border border-[var(--pc-line)] bg-white p-5">
           <h2 class="text-lg font-semibold">Disclosure</h2>
-          <p class="mt-2 text-sm leading-6 text-zinc-600">{fallbackDisclosure}</p>
+          <p class="mt-2 text-sm leading-6 text-zinc-600">{disclosure}</p>
         </section>
       </article>
     </div>
   </main>
 </BaseLayout>
-

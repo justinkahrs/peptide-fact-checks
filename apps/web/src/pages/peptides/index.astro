@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {getPeptides} from "../../lib/data";
+import {breadcrumbJsonLd, webpageJsonLd} from "../../lib/seo";
+
+const peptides = await getPeptides();
+const title = "Peptide evidence profiles";
+const description =
+  "Browse peptide profiles that organize common claims, reviewed evidence checks, regulatory context, and safety notes.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title,
+      description,
+      path: "/peptides",
+      type: "CollectionPage",
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Peptides", path: "/peptides"},
+    ]),
+  ]}
+>
+  <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+    <section class="grid gap-10 border-b border-[var(--pc-line)] pb-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Peptide profiles</p>
+        <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">Start with the peptide, then check the claim</h1>
+      </div>
+      <div class="pc-prose max-w-3xl">
+        <p>
+          Peptide profiles collect the claims people repeat most often, then point to the evidence checks that have been reviewed. A peptide profile is not a recommendation to buy, use, inject, or self-experiment.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] md:grid-cols-2 lg:grid-cols-3">
+      {peptides.map((peptide) => (
+        <a class="bg-white p-5 transition hover:bg-[var(--pc-bg)] active:translate-y-px" href={`/peptides/${peptide.slug}`}>
+          <span class="block text-xl font-semibold text-zinc-950">{peptide.name}</span>
+          <span class="mt-2 block text-sm text-zinc-600">{peptide.category}</span>
+          <span class="mt-5 block text-xs uppercase tracking-[0.14em] text-zinc-500">{peptide.status}</span>
+        </a>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,71 @@
+{
+  "name": "Peptide Fact Checks 02 - Daily Source Discovery",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "Schedule",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  maxPerPeptide: Number($env.PEPTIDECHECK_DISCOVERY_LIMIT ?? 5),\n  includeEmergingPeptides: String($env.PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES ?? 'true') !== 'false',\n  maxEmergingSources: Number($env.PEPTIDECHECK_EMERGING_SOURCE_LIMIT ?? 25)\n} }];"
+      },
+      "id": "BuildDiscoveryRequest",
+      "name": "Build Discovery Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/source-discovery",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{$json}}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "RunSourceDiscovery",
+      "name": "Discover Research Sources",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [[{"node": "Build Discovery Request", "type": "main", "index": 0}]]
+    },
+    "Build Discovery Request": {
+      "main": [[{"node": "Discover Research Sources", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Detroit"
+  },
+  "active": false
+}

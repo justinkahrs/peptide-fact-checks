@@ -1,35 +1,58 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import {fallbackDisclosure} from "../../lib/fallback";
+import {getDisclosure} from "../../lib/data";
+import {breadcrumbJsonLd, webpageJsonLd} from "../../lib/seo";
+
+const title = "Peptide buyer red flag checklist";
+const description =
+  "A practical checklist for reading peptide vendor claims, COAs, research-use-only language, testimonials, and affiliate disclosures.";
+const disclosure = await getDisclosure();
 ---
 
-<BaseLayout title="The Peptide Buyer Red Flag Checklist" description="A practical checklist for reading peptide vendor claims, COAs, and research-use-only language.">
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title,
+      description,
+      path: "/best/peptide-testing-checklist",
+      type: "Article",
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Red flag checklist", path: "/best/peptide-testing-checklist"},
+    ]),
+  ]}
+>
   <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
     <section class="grid gap-10 md:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Lead magnet</p>
-        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">The Peptide Buyer Red Flag Checklist</h1>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Buyer safety</p>
+        <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">The Peptide Buyer Red Flag Checklist</h1>
       </div>
       <div class="pc-prose max-w-3xl">
         <p>
-          This checklist helps readers evaluate peptide claims without treating anecdotes, screenshots, or vendor copy as clinical evidence.
+          Use this checklist when a peptide claim sounds polished, urgent, or too certain. It helps you separate evidence, regulatory context, and transparency signals from screenshots, testimonials, and vendor copy.
         </p>
         <ol class="mt-6 grid gap-4">
           <li>Watch for treatment, cure, prevention, or guaranteed-result language.</li>
           <li>Check whether COAs are batch-specific and from an identifiable third-party lab.</li>
-          <li>Treat research-use-only language as a warning, not a consumer safety assurance.</li>
+          <li>Treat research-use-only language as a warning signal, not a consumer safety assurance.</li>
           <li>Separate anecdotes from controlled human evidence.</li>
           <li>Ask a licensed clinician about personal medical decisions.</li>
           <li>Be skeptical of fake certainty around legal status, purity, and safety.</li>
           <li>Look for clear affiliate and sponsor disclosure.</li>
         </ol>
+        <p>
+          This is not a buying recommendation or a substitute for medical advice. It is a filter for deciding which claims deserve more scrutiny.
+        </p>
       </div>
     </section>
 
     <section class="mt-12 border border-[var(--pc-line)] bg-white p-5">
       <h2 class="text-lg font-semibold">Disclosure</h2>
-      <p class="mt-2 text-sm leading-6 text-zinc-600">{fallbackDisclosure}</p>
+      <p class="mt-2 text-sm leading-6 text-zinc-600">{disclosure}</p>
     </section>
   </main>
 </BaseLayout>
-

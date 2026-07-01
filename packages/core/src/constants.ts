@@ -1,7 +1,7 @@
 import type {PeptideEntity} from "./types";
 
 export const DEFAULT_DISCLOSURE =
-  "Disclosure: Some links may be affiliate links. PeptideCheck may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.";
+  "Disclosure: Some links may be affiliate links. Peptide Fact Checks may earn a commission if you use them. That does not affect evidence grades, verdicts, or vendor transparency notes.";
 
 export const MVP_PEPTIDES: PeptideEntity[] = [
   {
@@ -122,4 +122,3 @@ export const REGULATORY_TERMS = [
   "banned",
   "restricted",
 ];
-
