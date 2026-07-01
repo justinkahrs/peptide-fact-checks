@@ -168,13 +168,13 @@
         },
         "sendBody": true,
         "contentType": "json",
-        "jsonBody": "={{ { contentId: $json.contentId, mode: 'dry_run' } }}",
+        "jsonBody": "={{ { contentId: $json.contentId, mode: 'mixpost_draft' } }}",
         "options": {
           "timeout": 120000
         }
       },
       "id": "CreateSocialDraft",
-      "name": "Create Mixpost Draft Record",
+      "name": "Create Mixpost Draft",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [2340, 0]
@@ -215,4 +215,3 @@
   },
   "active": false
 }
-

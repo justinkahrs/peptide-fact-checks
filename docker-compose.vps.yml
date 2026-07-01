@@ -48,8 +48,12 @@ services:
       PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT: ${PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT:-25}
       PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS: ${PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS:-true}
       VIDEO_WORKER_URL: ${VIDEO_WORKER_URL:-http://video-worker:4100}
-      MIXPOST_API_URL: ${MIXPOST_API_URL:-http://mixpost}
+      MIXPOST_API_BASE_URL: ${MIXPOST_API_BASE_URL:-https://mixpost.senna-automation.com/mixpost/api}
+      MIXPOST_API_URL: ${MIXPOST_API_URL:-https://mixpost.senna-automation.com/mixpost/api}
       MIXPOST_API_TOKEN: ${MIXPOST_API_TOKEN:-}
+      MIXPOST_WORKSPACE_ID: ${MIXPOST_WORKSPACE_ID:-132d4acd-c248-4519-9952-6bfe4395c7ce}
+      MIXPOST_INSTAGRAM_ACCOUNT_ID: ${MIXPOST_INSTAGRAM_ACCOUNT_ID:-9}
+      MIXPOST_TIKTOK_ACCOUNT_ID: ${MIXPOST_TIKTOK_ACCOUNT_ID:-}
       UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     networks:
       default: {}
@@ -73,8 +77,15 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-peptidefactchecks}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-peptidefactchecks}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://peptidefactchecks.com}
       RENDER_OUTPUT_DIR: /renders
+      RENDER_PUBLIC_BASE_URL: ${RENDER_PUBLIC_BASE_URL:-http://peptidefactchecks-video-worker:4100/renders}
     volumes:
       - render_data:/renders
+    networks:
+      default: {}
+      proxy:
+        aliases:
+          - peptidefactchecks-video-worker
+          - peptide-fact-checks-video-worker
 
 volumes:
   postgres_data:

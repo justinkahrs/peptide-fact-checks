@@ -58,6 +58,8 @@ For the shared Senna n8n instance, import `automation/n8n/workflows/09-static-co
 
 The active shared-VPS parent workflow is `automation/n8n/workflows/10-remote-research-autopilot-and-pr.json`. It runs every six hours, calls the remote Peptide API through `PEPTIDEFACTCHECKS_WORKFLOW_API_BASE_URL`, and calls the PR tool only when the autopilot publishes new safe claims. `07-static-content-publisher.json` is useful for manual one-off PR creation, but should not remain scheduled while an open content PR is waiting to merge.
 
+Social draft publishing is separate from static content publishing. `automation/n8n/workflows/11-social-mixpost-publisher.json` calls the workflow API to refresh approved Reel copy, render Instagram-first evidence videos, upload the rendered media to Mixpost, and create Mixpost drafts in the Peptide Fact Checks workspace. It does not create GitHub PRs.
+
 The workflow:
 
 1. Exports approved public content from the app API.

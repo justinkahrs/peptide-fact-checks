@@ -1,5 +1,6 @@
 import {DEFAULT_DISCLOSURE, MVP_PEPTIDES} from "./constants";
 import {detectRiskFlags, riskLevelForFlags} from "./compliance";
+import {buildSocialVideoCopy} from "./social-copy";
 import type {
   EvidenceItem,
   ExtractedClaim,
@@ -258,6 +259,7 @@ export const generateContent = (
 
   const articleTitle = `${claim.peptideName} for ${claim.outcome}: evidence check`;
   const verdictText = grade.verdict.replaceAll("_", " ");
+  const socialCopy = buildSocialVideoCopy(claim, grade, evidence);
 
   return {
     articleTitle,
@@ -281,10 +283,10 @@ This page is educational and does not provide dosing, self-administration instru
 ## Source trail
 ${sourceLine || "- Evidence source review is required before publication."}
 `,
-    reelScript: `People are asking whether ${claim.peptideName} helps with ${claim.outcome}. The claim: ${claim.claimText} Evidence grade: ${grade.evidenceGrade}. Verdict: ${verdictText}. Internet claims are not the same as verified clinical evidence. Full evidence check is on Peptide Fact Checks.`,
-    instagramCaption: `${claim.peptideName} claim check: ${verdictText}. Evidence grade: ${grade.evidenceGrade}. Read the full evidence check before treating online anecdotes like clinical evidence.\n\n${DEFAULT_DISCLOSURE}`,
-    tiktokCaption: `${claim.peptideName} evidence check: ${verdictText}. Grade ${grade.evidenceGrade}. Full source trail on Peptide Fact Checks.`,
-    newsletterBrief: `${claim.peptideName}: ${claim.claimText} Verdict: ${verdictText}. Grade: ${grade.evidenceGrade}.`,
+    reelScript: socialCopy.reelScript,
+    instagramCaption: socialCopy.instagramCaption,
+    tiktokCaption: socialCopy.tiktokCaption,
+    newsletterBrief: socialCopy.newsletterBrief,
     disclosureRequired: true,
     disclosureText: DEFAULT_DISCLOSURE,
   };

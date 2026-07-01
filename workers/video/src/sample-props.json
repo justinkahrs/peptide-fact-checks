@@ -2,10 +2,22 @@
   "brandName": "Peptide Fact Checks",
   "peptideName": "Tesamorelin",
   "claim": "Tesamorelin reduces excess abdominal fat in adults with HIV-associated lipodystrophy.",
-  "verdict": "Supported in a narrow labeled context",
+  "verdict": "Supported, with limits",
   "grade": "A",
-  "caveat": "This does not support broad weight-loss claims.",
-  "source": "FDA prescribing information",
-  "cta": "Full evidence card on Peptide Fact Checks"
+  "caveat": "Strong evidence for this exact context does not make every viral claim true.",
+  "source": "FDA or regulatory source: EGRIFTA WR prescribing information",
+  "cta": "Read the sources before you share the claim",
+  "hook": "Tesamorelin has real evidence, but the context matters.",
+  "claimQuestion": "So what does that mean? Is this a broad body-composition claim, or only a narrow evidence-backed use?",
+  "verdictLabel": "Supported, with limits",
+  "verdictSummary": "The strongest support is narrow. Do not turn it into a blanket wellness claim.",
+  "verdictDetail": "A high grade here means the exact claim has strong support. It does not mean adjacent wellness, bodybuilding, or self-treatment claims get the same grade.",
+  "evidenceTakeaway": "FDA labeling supports one specific medical context, not broad weight-loss or bodybuilding claims.",
+  "gradeLine": "Grade A: strong support for the exact claim, not every broader internet version of it.",
+  "sourceLabel": "FDA or regulatory source: EGRIFTA WR prescribing information",
+  "sourceDetail": "FDA labeling states that EGRIFTA WR is indicated for reducing excess abdominal fat in HIV-infected adults with lipodystrophy.",
+  "sourcePreview": "FDA labeling states that EGRIFTA WR is indicated for reducing excess abdominal fat in HIV-infected adults with lipodystrophy. Regulatory labeling is strong evidence for the labeled use, but it is not a blank check for broader internet claims.",
+  "safetyLine": "This is source context, not personal medical advice.",
+  "finalTakeaway": "Tesamorelin: keep the claim narrow, read the source trail, and use the evidence to make more informed, science-based decisions with qualified medical guidance.",
+  "claimUrl": "https://peptidefactchecks.com/claims/tesamorelin-hiv-lipodystrophy-abdominal-fat"
 }
-

@@ -14,6 +14,17 @@ describe("Peptide Fact Checks deterministic pipeline", () => {
     expect(result.content?.articleBody).toContain("does not provide dosing");
   });
 
+  it("generates social copy that sounds consumer-facing instead of database-generated", () => {
+    const result = runDryRunPipeline(TESAMORELIN_DRY_RUN_SOURCE);
+
+    expect(result.content?.reelScript).toContain("real evidence, but the context matters");
+    expect(result.content?.reelScript).toContain("So what does that mean?");
+    expect(result.content?.instagramCaption).toContain("Claim checked:");
+    expect(result.content?.instagramCaption).toContain("This is source context, not personal medical advice.");
+    expect(result.content?.instagramCaption).not.toMatch(/claim check:.*Evidence grade:/i);
+    expect(result.content?.instagramCaption).not.toContain("No dosing, protocols");
+  });
+
   it("flags dosing and injection chatter as high risk", () => {
     const claims = extractClaims(BPC157_DRY_RUN_SOURCE);
     const claim = claims[0];
@@ -42,4 +53,3 @@ describe("Peptide Fact Checks deterministic pipeline", () => {
     expect(flags).toContain("unsafe_certainty_language");
   });
 });
-

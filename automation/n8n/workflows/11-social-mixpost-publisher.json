@@ -1,0 +1,83 @@
+{
+  "id": "pfc11socialmixpostpublisher",
+  "name": "Peptide Fact Checks 11 - Social Mixpost Publisher",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ManualTrigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "EverySixHours",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 180]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const boolFromEnv = (value, fallback) => {\n  if (value === undefined || value === null || value === '') return fallback;\n  return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());\n};\nconst parsePlatforms = (value) => {\n  const raw = String(value || 'instagram');\n  const platforms = raw.split(/[,+|\\s]+/).map((item) => item.trim().toLowerCase()).filter(Boolean);\n  const allowed = platforms.filter((item) => ['instagram', 'tiktok'].includes(item));\n  return allowed.length ? [...new Set(allowed)] : ['instagram'];\n};\nreturn [{\n  json: {\n    platforms: parsePlatforms($env.PEPTIDECHECK_SOCIAL_PLATFORMS),\n    limit: Number($env.PEPTIDECHECK_SOCIAL_DRAFT_LIMIT || 1),\n    forceRender: boolFromEnv($env.PEPTIDECHECK_SOCIAL_FORCE_RENDER, false),\n    dryRun: boolFromEnv($env.PEPTIDECHECK_SOCIAL_DRY_RUN, false)\n  }\n}];",
+        "language": "javaScript"
+      },
+      "id": "BuildRequest",
+      "name": "Build Social Publisher Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, 80]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{($env.PEPTIDEFACTCHECKS_WORKFLOW_API_BASE_URL || $env.WORKFLOW_API_BASE_URL) + '/api/workflows/social-publisher'}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.PEPTIDEFACTCHECKS_WORKFLOW_API_KEY || $env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "contentType": "json",
+        "jsonBody": "={{$json}}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "RunSocialPublisher",
+      "name": "Create Mixpost Social Drafts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 80]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Build Social Publisher Request", "type": "main", "index": 0}]]
+    },
+    "Every 6 Hours": {
+      "main": [[{"node": "Build Social Publisher Request", "type": "main", "index": 0}]]
+    },
+    "Build Social Publisher Request": {
+      "main": [[{"node": "Create Mixpost Social Drafts", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Detroit"},
+  "active": false
+}
