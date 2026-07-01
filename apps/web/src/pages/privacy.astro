@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {breadcrumbJsonLd, webpageJsonLd} from "../lib/seo";
+
+const title = "Privacy policy";
+const description =
+  "How Peptide Fact Checks handles email signups, analytics, affiliate click metadata, and workflow-related site data.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title,
+      description,
+      path: "/privacy",
+      type: "Article",
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Privacy", path: "/privacy"},
+    ]),
+  ]}
+>
+  <main class="mx-auto max-w-5xl px-4 py-12 md:px-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Privacy</p>
+    <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">Privacy policy</h1>
+    <div class="pc-prose mt-10">
+      <p>
+        Peptide Fact Checks collects the information needed to run the site, send requested email updates, measure traffic, and maintain affiliate disclosure records.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">Information we collect</h2>
+      <p>
+        If you join the newsletter, we collect your email address and signup source. If you click an affiliate or outbound tracking link, we may record basic click metadata such as timestamp, referrer, campaign, page, and destination. Analytics tools may collect aggregate usage data.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">How we use it</h2>
+      <p>
+        We use this data to send requested updates, understand which evidence pages are useful, detect broken flows, maintain affiliate disclosures, and improve Peptide Fact Checks content.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">Medical privacy</h2>
+      <p>
+        Do not submit personal medical details through Peptide Fact Checks forms. Peptide Fact Checks is educational and does not provide personalized medical advice.
+      </p>
+      <h2 class="mt-10 text-2xl font-semibold">Contact</h2>
+      <p>
+        For privacy requests, use the contact channel published with Peptide Fact Checks social profiles or newsletter emails.
+      </p>
+    </div>
+  </main>
+</BaseLayout>

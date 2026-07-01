@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
-    "build": "astro check && astro build",
+    "build": "node ./node_modules/@astrojs/check/dist/bin.js && astro build",
+    "build:static": "PEPTIDECHECK_STATIC_SITE=1 node ./node_modules/@astrojs/check/dist/bin.js && PEPTIDECHECK_STATIC_SITE=1 astro build && rm -rf dist/api dist/admin",
     "preview": "astro preview --host 0.0.0.0",
-    "typecheck": "astro check"
+    "typecheck": "node ./node_modules/@astrojs/check/dist/bin.js"
   },
   "dependencies": {
     "@astrojs/node": "^11.0.0",
+    "@astrojs/vercel": "^11.0.0",
     "@peptidecheck/core": "0.1.0",
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.4",
@@ -21,6 +23,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.2",
     "@types/pg": "^8.11.11",
-    "typescript": "^5.7.2"
+    "typescript": "^5.9.3"
   }
 }

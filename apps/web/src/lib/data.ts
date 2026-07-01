@@ -1,66 +1,57 @@
-import {tryQuery} from "./db";
-import {fallbackClaims, fallbackPeptides, fallbackVendors} from "./fallback";
+import publicData from "../content/public-data.json";
+import {
+  publicContentBundleSchema,
+  type PublicArticle,
+  type PublicClaim,
+  type PublicPeptide,
+  type PublicVendor,
+} from "./content-schema";
 
-export type PublicClaim = (typeof fallbackClaims)[number];
-export type PublicPeptide = (typeof fallbackPeptides)[number];
-export type PublicVendor = (typeof fallbackVendors)[number];
+export type {PublicArticle, PublicClaim, PublicPeptide, PublicVendor};
 
-export const getPublishedClaims = async (): Promise<PublicClaim[]> => {
-  const result = await tryQuery<PublicClaim>(
-    "SELECT * FROM public_claim_pages ORDER BY last_reviewed DESC, slug ASC LIMIT 100",
-  );
-  return result?.rows.length ? result.rows : fallbackClaims;
-};
+const content = publicContentBundleSchema.parse(publicData);
+
+const byNewestReviewed = <T extends {last_reviewed?: string | null; slug: string}>(left: T, right: T) =>
+  String(right.last_reviewed ?? "").localeCompare(String(left.last_reviewed ?? "")) ||
+  left.slug.localeCompare(right.slug);
+
+export const getDisclosure = async () => content.disclosure;
+
+export const getPublishedClaims = async (): Promise<PublicClaim[]> =>
+  [...content.claims].sort(byNewestReviewed);
 
 export const getClaimBySlug = async (slug: string): Promise<PublicClaim | null> => {
-  const result = await tryQuery<PublicClaim>("SELECT * FROM public_claim_pages WHERE slug = $1", [
-    slug,
-  ]);
-  return result?.rows[0] ?? fallbackClaims.find((claim) => claim.slug === slug) ?? null;
+  return content.claims.find((claim) => claim.slug === slug) ?? null;
 };
 
-export const getPeptides = async (): Promise<PublicPeptide[]> => {
-  const result = await tryQuery<PublicPeptide>(
-    "SELECT * FROM public_peptide_pages ORDER BY name ASC LIMIT 100",
-  );
-  return result?.rows.length ? result.rows : fallbackPeptides;
-};
+export const getPeptides = async (): Promise<PublicPeptide[]> =>
+  [...content.peptides].sort((left, right) => left.name.localeCompare(right.name));
 
 export const getPeptideBySlug = async (slug: string): Promise<PublicPeptide | null> => {
-  const result = await tryQuery<PublicPeptide>(
-    "SELECT * FROM public_peptide_pages WHERE slug = $1",
-    [slug],
-  );
-  return result?.rows[0] ?? fallbackPeptides.find((peptide) => peptide.slug === slug) ?? null;
+  return content.peptides.find((peptide) => peptide.slug === slug) ?? null;
 };
 
 export const getClaimsForPeptide = async (peptideSlug: string): Promise<PublicClaim[]> => {
-  const result = await tryQuery<PublicClaim>(
-    "SELECT * FROM public_claim_pages WHERE peptide_slug = $1 ORDER BY last_reviewed DESC",
-    [peptideSlug],
-  );
-  const fallback = fallbackClaims.filter((claim) => claim.peptide_slug === peptideSlug);
-  return result?.rows.length ? result.rows : fallback;
+  return content.claims
+    .filter((claim) => claim.peptide_slug === peptideSlug)
+    .sort(byNewestReviewed);
 };
 
-export const getVendors = async (): Promise<PublicVendor[]> => {
-  const result = await tryQuery<PublicVendor>(
-    "SELECT * FROM public_vendor_pages ORDER BY editorial_score DESC NULLS LAST, name ASC LIMIT 100",
+export const getVendors = async (): Promise<PublicVendor[]> =>
+  [...content.vendors].sort(
+    (left, right) =>
+      (right.editorial_score ?? -1) - (left.editorial_score ?? -1) ||
+      left.name.localeCompare(right.name),
   );
-  return result?.rows.length ? result.rows : fallbackVendors;
-};
 
 export const getVendorBySlug = async (slug: string): Promise<PublicVendor | null> => {
-  const result = await tryQuery<PublicVendor>("SELECT * FROM public_vendor_pages WHERE slug = $1", [
-    slug,
-  ]);
-  return result?.rows[0] ?? fallbackVendors.find((vendor) => vendor.slug === slug) ?? null;
+  return content.vendors.find((vendor) => vendor.slug === slug) ?? null;
 };
 
-export const getReviewQueue = async () => {
-  const result = await tryQuery(
-    "SELECT * FROM review_queue ORDER BY updated_at DESC LIMIT 100",
-  );
-  return result?.rows ?? [];
-};
+export const getArticles = async (): Promise<PublicArticle[]> =>
+  [...content.articles].sort(byNewestReviewed);
 
+export const getArticleBySlug = async (slug: string): Promise<PublicArticle | null> =>
+  content.articles.find((article) => article.slug === slug) ?? null;
+
+export const getReviewQueue = async () => [];

@@ -2,16 +2,20 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Page Not Found" description="The requested PeptideCheck page was not found.">
+<BaseLayout title="Page not found" description="The requested Peptide Fact Checks page was not found." robots="noindex, follow">
   <main class="mx-auto max-w-5xl px-4 py-20 md:px-8">
     <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">404</p>
-    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">This evidence card is not published.</h1>
+    <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">This evidence check is not public.</h1>
     <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
-      Claims only become public after evidence review, approval, source links, and last-reviewed metadata are complete.
+      Some claims are still being reviewed, merged, or held back because they need stronger source context. Start with the public evidence checks or browse peptide profiles.
     </p>
-    <a class="mt-8 inline-block border border-zinc-950 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:translate-y-px" href="/">
-      Return Home
-    </a>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="inline-block border border-zinc-950 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:translate-y-px" href="/claims">
+        Browse evidence checks
+      </a>
+      <a class="inline-block border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:border-zinc-950 active:translate-y-px" href="/peptides">
+        Browse peptides
+      </a>
+    </div>
   </main>
 </BaseLayout>
-

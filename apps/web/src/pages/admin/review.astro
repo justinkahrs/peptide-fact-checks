@@ -6,13 +6,13 @@ import {titleCase} from "../../lib/format";
 const rows = await getReviewQueue();
 ---
 
-<BaseLayout title="Review Queue" description="Internal PeptideCheck review queue.">
+<BaseLayout title="Review queue" description="Peptide Fact Checks review queue." robots="noindex, nofollow">
   <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
     <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr]">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Internal review</p>
-        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950">Claim queue</h1>
-        <p class="mt-4 text-sm leading-6 text-zinc-600">Directus remains the primary admin. This page verifies the database review view is wired.</p>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Review</p>
+        <h1 class="mt-4 text-4xl font-semibold text-zinc-950">Claim queue</h1>
+        <p class="mt-4 text-sm leading-6 text-zinc-600">Claims appear here before they are ready for public evidence pages.</p>
       </div>
       <div class="overflow-x-auto border border-[var(--pc-line)] bg-white">
         <table class="min-w-full text-left text-sm">
@@ -44,4 +44,3 @@ const rows = await getReviewQueue();
     </div>
   </main>
 </BaseLayout>
-

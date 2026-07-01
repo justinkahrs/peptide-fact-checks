@@ -37,7 +37,7 @@ export const tryQuery = async <T extends pg.QueryResultRow = pg.QueryResultRow>(
   try {
     return await query<T>(text, values);
   } catch (error) {
-    console.warn("Database query failed; using fallback data where available.", error);
+    console.warn("Database query failed.", error);
     return null;
   }
 };

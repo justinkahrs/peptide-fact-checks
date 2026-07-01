@@ -1,0 +1,87 @@
+name: Auto-merge Static Content PR
+
+on:
+  workflow_run:
+    workflows:
+      - Validate Static Content PR
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to merge after checks pass
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+  actions: read
+
+concurrency:
+  group: static-content-pr-automerge-${{ github.event.workflow_run.pull_requests[0].number || inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'pull_request'
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_RUN_PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          DISPATCH_PR: ${{ inputs.pr_number }}
+        run: |
+          set -euo pipefail
+          pr_number="${DISPATCH_PR:-$WORKFLOW_RUN_PR}"
+          test -n "$pr_number"
+
+          state="$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json state --jq '.state')"
+          draft="$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')"
+          base_ref="$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json baseRefName --jq '.baseRefName')"
+          head_ref="$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRefName --jq '.headRefName')"
+          head_repo="$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json headRepository --jq '.headRepository.nameWithOwner')"
+          changed_files="$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" --json files --jq '.files | map(.path) | join("\n")')"
+
+          test "$state" = "OPEN"
+          test "$draft" = "false"
+          test "$base_ref" = "main"
+          test "$head_repo" = "$GITHUB_REPOSITORY"
+          [[ "$head_ref" == peptide-fact-checks/content-* ]]
+          test "$changed_files" = "apps/web/src/content/public-data.json"
+
+          echo "number=$pr_number" >> "$GITHUB_OUTPUT"
+          echo "head_ref=$head_ref" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for PR checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          set -euo pipefail
+          gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --watch --fail-fast --interval 15
+          failed="$(gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json name,bucket --jq '[.[] | select(.bucket != "pass" and .bucket != "skipping")] | length')"
+          test "$failed" = "0"
+
+      - name: Squash merge content PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          set -euo pipefail
+          gh pr merge "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --squash \
+            --delete-branch \
+            --subject "chore(content): publish Peptide Fact Checks static content" \
+            --body "Auto-merged after static content validation and successful PR checks."

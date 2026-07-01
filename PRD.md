@@ -2,7 +2,7 @@ Product Requirements Document
 
 Product Name
 
-PeptideCheck
+Peptide Fact Checks
 
 One-Liner
 
@@ -10,7 +10,7 @@ An evidence-first peptide fact-checking media engine that monitors peptide disco
 
 Product Vision
 
-PeptideCheck will become the most trusted consumer-facing peptide intelligence platform on the internet.
+Peptide Fact Checks will become the most trusted consumer-facing peptide intelligence platform on the internet.
 
 The product exists to separate peptide hype from evidence. It will track what people are saying across Reddit, social media, vendor blogs, news, and research sources, then convert trending claims into fact-checked content for Instagram, YouTube Shorts, TikTok, the website, newsletter, and a searchable peptide claim database.
 
@@ -18,7 +18,7 @@ The key brand promise:
 
 Peptide claims, graded by evidence.
 
-PeptideCheck should be willing to publish negative, skeptical, or commercially inconvenient findings. Trust is the core asset. Monetization must never override the fact-checking verdict.
+Peptide Fact Checks should be willing to publish negative, skeptical, or commercially inconvenient findings. Trust is the core asset. Monetization must never override the fact-checking verdict.
 
 Business Objective
 
@@ -63,7 +63,7 @@ Needs:
 
 3. Content Consumers
 
-People who discover PeptideCheck through viral short-form content.
+People who discover Peptide Fact Checks through viral short-form content.
 
 Needs:
 
@@ -217,7 +217,7 @@ Journey 1: Social Discovery
 Journey 2: Search Discovery
 
 1. User searches “BPC-157 tendon healing evidence.”
-2. User lands on PeptideCheck SEO page.
+2. User lands on Peptide Fact Checks SEO page.
 3. Page answers the query directly.
 4. Page links to claim database, studies, regulatory notes, and brand transparency table.
 5. User monetizes through ad impression, affiliate click, newsletter signup, or premium upgrade.
@@ -583,7 +583,7 @@ The claim is that BPC-157 speeds up tendon recovery in humans.
 Here is the problem: most of the evidence people cite is animal or mechanistic evidence, not strong human clinical trial evidence.
 Verdict: promising but unproven.
 That does not mean it is useless. It means Reddit anecdotes are not the same as clinical evidence.
-Full evidence card is on PeptideCheck.
+Full evidence card is on Peptide Fact Checks.
 
 Functional Requirements
 
@@ -744,7 +744,7 @@ Disclosure Language
 
 Default disclosure:
 
-Disclosure: Some links may be affiliate links. PeptideCheck may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.
+Disclosure: Some links may be affiliate links. Peptide Fact Checks may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.
 
 Functional Requirements
 
@@ -1495,7 +1495,7 @@ Success Metrics
 * $25,000 monthly revenue
 * Premium research database live
 * Vendor transparency reports monetized
-* PeptideCheck recognized as a leading peptide evidence source
+* Peptide Fact Checks recognized as a leading peptide evidence source
 
 Risks
 
@@ -1648,7 +1648,7 @@ The product is ready to launch when:
 
 Final Product Thesis
 
-PeptideCheck wins by becoming the most trusted and most monetizable peptide fact-checking engine online.
+Peptide Fact Checks wins by becoming the most trusted and most monetizable peptide fact-checking engine online.
 
 The growth loop is:
 

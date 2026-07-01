@@ -49,14 +49,14 @@ const fetchPropsForContent = async (contentId: string): Promise<z.infer<typeof F
     if (!row) throw new Error(`Content draft not found: ${contentId}`);
 
     return {
-      brandName: "PeptideCheck",
+      brandName: "Peptide Fact Checks",
       peptideName: row.peptide_name,
       claim: row.claim_text,
       verdict: row.verdict.replaceAll("_", " "),
       grade: row.evidence_grade,
       caveat: row.reviewer_notes ?? "This claim needs cautious interpretation.",
       source: row.evidence_grade === "A" ? "FDA prescribing information" : "Evidence review required",
-      cta: "Full evidence card on PeptideCheck",
+      cta: "Full evidence card on Peptide Fact Checks",
     };
   } finally {
     await client.end();

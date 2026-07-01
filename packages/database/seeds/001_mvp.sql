@@ -1,15 +1,15 @@
 INSERT INTO peptides (name, aliases, category, common_claims, regulatory_notes, safety_notes, evidence_summary, slug, status, last_reviewed, editorial_notes)
 VALUES
-  ('BPC-157', ARRAY['BPC 157', 'Body Protection Compound 157'], 'research peptide', ARRAY['injury recovery', 'gut health', 'tendon healing'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid dosing, injection, and treatment language.', 'Evidence review pending for MVP claims.', 'bpc-157', 'approved', NULL, 'MVP peptide'),
-  ('TB-500', ARRAY['TB500', 'Thymosin beta-4 fragment'], 'research peptide', ARRAY['recovery', 'soft tissue repair'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid route and self-administration language.', 'Evidence review pending for MVP claims.', 'tb-500', 'approved', NULL, 'MVP peptide'),
-  ('GHK-Cu', ARRAY['GHK Cu', 'Copper peptide'], 'cosmetic peptide', ARRAY['skin appearance', 'hair appearance'], 'Cosmetic and drug-claim boundaries require review.', 'Avoid disease treatment claims.', 'Evidence review pending for MVP claims.', 'ghk-cu', 'approved', NULL, 'MVP peptide'),
-  ('MOTS-c', ARRAY['MOTSc', 'MOTS c'], 'mitochondrial peptide', ARRAY['metabolic health', 'exercise performance'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid weight-loss or disease language.', 'Evidence review pending for MVP claims.', 'mots-c', 'approved', NULL, 'MVP peptide'),
-  ('Semax', ARRAY['NA Semax', 'N-Acetyl Semax'], 'nootropic peptide', ARRAY['focus', 'cognition'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid psychiatric treatment claims.', 'Evidence review pending for MVP claims.', 'semax', 'approved', NULL, 'MVP peptide'),
-  ('Epitalon', ARRAY['Epithalon', 'Epithalamin'], 'longevity peptide', ARRAY['aging', 'sleep'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid anti-aging certainty language.', 'Evidence review pending for MVP claims.', 'epitalon', 'approved', NULL, 'MVP peptide'),
-  ('Ipamorelin', ARRAY['IPA'], 'growth hormone secretagogue', ARRAY['body composition', 'recovery'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid hormone optimization claims without review.', 'Evidence review pending for MVP claims.', 'ipamorelin', 'approved', NULL, 'MVP peptide'),
-  ('Sermorelin', ARRAY['GRF 1-29', 'GHRH 1-29'], 'growth hormone releasing hormone analog', ARRAY['growth hormone stimulation'], 'Prescription and compounding context requires review.', 'Avoid self-administration guidance.', 'Evidence review pending for MVP claims.', 'sermorelin', 'approved', NULL, 'MVP peptide'),
-  ('Tesamorelin', ARRAY['Egrifta', 'Egrifta SV', 'Egrifta WR'], 'FDA-approved prescription peptide analog', ARRAY['HIV-associated lipodystrophy'], 'FDA labeling supports a narrow approved indication; broader claims still require review.', 'Prescription-only context; avoid weight-loss generalization.', 'Supported only within labeled context.', 'tesamorelin', 'published', CURRENT_DATE, 'Internal alpha public sample'),
-  ('Melanotan II', ARRAY['MT-II', 'Melanotan 2'], 'melanocortin peptide', ARRAY['tanning', 'sexual function'], 'Regulatory review required before publishing consumer-facing claims.', 'Avoid safety certainty and route language.', 'Evidence review pending for MVP claims.', 'melanotan-ii', 'approved', NULL, 'MVP peptide')
+  ('BPC-157', ARRAY['BPC 157', 'Body Protection Compound 157'], 'research peptide', ARRAY['injury recovery', 'gut health', 'tendon healing'], 'Many public BPC-157 claims involve research-use-only products, injection talk, or disease-adjacent language. Those claims need careful review before they are treated as consumer guidance.', 'Be wary of posts that turn personal recovery stories into broad promises. Peptide Fact Checks does not publish dosing, injection, or self-administration instructions.', 'BPC-157 is one of the loudest recovery peptides online. Peptide Fact Checks tracks the common injury, tendon, and gut-health claims separately so anecdotes do not get treated like human clinical evidence.', 'bpc-157', 'approved', NULL, 'MVP peptide'),
+  ('TB-500', ARRAY['TB500', 'Thymosin beta-4 fragment'], 'research peptide', ARRAY['recovery', 'soft tissue repair'], 'Claims around repair, recovery speed, and injectable use can cross into high-risk promotional territory and require human review.', 'Treat broad recovery promises cautiously unless the claim points to relevant human evidence and clear regulatory context.', 'TB-500 is usually promoted around soft-tissue recovery and training setbacks. We separate those claims by exact outcome before grading the supporting evidence.', 'tb-500', 'approved', NULL, 'MVP peptide'),
+  ('GHK-Cu', ARRAY['GHK Cu', 'Copper peptide'], 'cosmetic peptide', ARRAY['skin appearance', 'hair appearance'], 'Cosmetic claims, supplement-style claims, and medical treatment claims should not be blended together.', 'Look for the exact product form and evidence source before assuming a topical, cosmetic, or research discussion applies to personal use.', 'GHK-Cu is commonly discussed for skin appearance and hair-related claims. Cosmetic framing, product form, and evidence quality matter for each claim.', 'ghk-cu', 'approved', NULL, 'MVP peptide'),
+  ('MOTS-c', ARRAY['MOTSc', 'MOTS c'], 'mitochondrial peptide', ARRAY['metabolic health', 'exercise performance'], 'Metabolic and performance claims can become medical or drug-like claims depending on wording and context.', 'Be skeptical of content that jumps from cell or animal findings to personal performance recommendations.', 'MOTS-c is often promoted for metabolism, endurance, and longevity. Those claims need separate review because mechanistic interest is not the same as proven human benefit.', 'mots-c', 'approved', NULL, 'MVP peptide'),
+  ('Semax', ARRAY['NA Semax', 'N-Acetyl Semax'], 'nootropic peptide', ARRAY['focus', 'cognition'], 'Legal status, product claims, and approved-use context can vary by market, so claims need source-specific review.', 'Cognition claims should be read narrowly and should not replace clinician guidance for neurological or psychiatric concerns.', 'Semax is discussed in nootropic circles for focus and cognition. Peptide Fact Checks tracks whether claims rely on controlled human evidence, regional medical use, or anecdote.', 'semax', 'approved', NULL, 'MVP peptide'),
+  ('Epitalon', ARRAY['Epithalon', 'Epithalamin'], 'longevity peptide', ARRAY['aging', 'sleep'], 'Anti-aging and disease-prevention language can create high-risk claims when evidence is weak or context is missing.', 'Longevity claims deserve extra skepticism when they rely on broad mechanisms, animal work, or influencer summaries.', 'Epitalon is often wrapped in longevity, sleep, and anti-aging claims. Peptide Fact Checks looks for the exact human outcome behind each claim before assigning a grade.', 'epitalon', 'approved', NULL, 'MVP peptide'),
+  ('Ipamorelin', ARRAY['IPA'], 'growth hormone secretagogue', ARRAY['body composition', 'recovery'], 'Body-composition and hormone-related claims can trigger medical, compounding, or prescription-drug concerns.', 'Do not treat hormone-signaling claims as self-use guidance. Peptide Fact Checks keeps dosing and protocol language off public pages.', 'Ipamorelin is commonly discussed around growth hormone signaling, body composition, and recovery. Each claim needs a narrow evidence check.', 'ipamorelin', 'approved', NULL, 'MVP peptide'),
+  ('Sermorelin', ARRAY['GRF 1-29', 'GHRH 1-29'], 'growth hormone releasing hormone analog', ARRAY['growth hormone stimulation'], 'Prescription, compounding, and clinic-marketing claims require careful source review.', 'Personal hormone decisions belong with licensed clinicians, not generalized internet protocols.', 'Sermorelin has legitimate medical context, but wellness claims can overextend that context. Peptide Fact Checks separates labeled or clinician-supervised use from broader internet claims.', 'sermorelin', 'approved', NULL, 'MVP peptide'),
+  ('Tesamorelin', ARRAY['Egrifta', 'Egrifta SV', 'Egrifta WR'], 'FDA-approved prescription peptide analog', ARRAY['HIV-associated lipodystrophy'], 'FDA labeling supports a specific approved indication. Broader weight-loss, bodybuilding, or wellness claims need separate review.', 'Peptide Fact Checks discusses the labeled claim context only and does not provide dosing, protocol, or personal treatment advice.', 'Tesamorelin has a narrow FDA-labeled context for reducing excess abdominal fat in adults with HIV-associated lipodystrophy. That does not make it a general weight-loss peptide.', 'tesamorelin', 'published', CURRENT_DATE, 'Internal alpha public sample'),
+  ('Melanotan II', ARRAY['MT-II', 'Melanotan 2'], 'melanocortin peptide', ARRAY['tanning', 'sexual function'], 'Tanning and sexual-function claims can be high risk when products are sold outside approved medical channels or marketed with safety certainty.', 'Be cautious with content that normalizes unapproved product use or minimizes adverse-event uncertainty.', 'Melanotan II is usually discussed around tanning and sexual-function claims. Those topics bring safety, regulatory, and claim-wording concerns that need careful handling.', 'melanotan-ii', 'approved', NULL, 'MVP peptide')
 ON CONFLICT (slug) DO UPDATE SET
   aliases = EXCLUDED.aliases,
   category = EXCLUDED.category,
@@ -28,7 +28,7 @@ VALUES (
   'Tesamorelin FDA-labeled context seed',
   'https://peptidefactchecks.com/manual/tesamorelin-demo',
   'https://peptidefactchecks.com/manual/tesamorelin-demo',
-  'PeptideCheck seed',
+  'Peptide Fact Checks seed',
   'A reader asked whether Egrifta WR, also known as tesamorelin, is FDA approved for reducing excess abdominal fat in adults with HIV-associated lipodystrophy.',
   encode(digest('tesamorelin-demo', 'sha256'), 'hex'),
   25,
@@ -176,15 +176,23 @@ INSERT INTO vendors (
   reviewer_notes
 )
 VALUES
-  ('Transparent Testing Lab Index', 'transparent-testing-lab-index', 'https://peptidefactchecks.com/vendors/transparent-testing-lab-index', 'none', 'none', ARRAY['testing education'], true, true, true, true, true, NULL, 'low', 'low', 'no_affiliate_relationship', 88, false, 'published', CURRENT_DATE, 'Educational placeholder for testing transparency reviews.'),
+  ('Vendor transparency checklist', 'transparent-testing-lab-index', 'https://peptidefactchecks.com/vendors/transparent-testing-lab-index', 'none', 'none', ARRAY['testing education'], true, true, true, true, true, NULL, 'low', 'low', 'no_affiliate_relationship', 88, false, 'published', CURRENT_DATE, 'Use this checklist to compare peptide vendors without treating polished product pages as proof of quality, legality, or safety.'),
   ('Northstar Wellness Review', 'northstar-wellness-review', 'https://peptidefactchecks.com/vendors/northstar-wellness-review', 'none', 'none', ARRAY['clinic review'], NULL, NULL, NULL, NULL, NULL, NULL, 'medium', 'medium', 'unverified', 52, false, 'review', NULL, 'Needs documentation before public recommendation.'),
   ('BatchProof Example Vendor', 'batchproof-example-vendor', 'https://peptidefactchecks.com/vendors/batchproof-example-vendor', 'affiliate_pending', 'none', ARRAY['vendor transparency'], true, true, true, true, true, true, 'medium', 'medium', 'affiliate_relationship_present', 71, false, 'review', NULL, 'Affiliate disabled until compliance review.'),
   ('Signal Health Claims Review', 'signal-health-claims-review', 'https://peptidefactchecks.com/vendors/signal-health-claims-review', 'none', 'none', ARRAY['vendor claims'], false, false, false, false, false, false, 'high', 'high', 'avoid_until_reviewed', 24, true, 'archived', NULL, 'Excluded from recommendation modules.'),
-  ('COA Literacy Resource', 'coa-literacy-resource', 'https://peptidefactchecks.com/vendors/coa-literacy-resource', 'none', 'none', ARRAY['education'], true, true, true, true, true, NULL, 'low', 'low', 'no_affiliate_relationship', 91, false, 'published', CURRENT_DATE, 'Non-affiliate educational resource.')
+  ('COA literacy guide', 'coa-literacy-resource', 'https://peptidefactchecks.com/vendors/coa-literacy-resource', 'none', 'none', ARRAY['education'], true, true, true, true, true, NULL, 'low', 'low', 'no_affiliate_relationship', 91, false, 'published', CURRENT_DATE, 'A certificate of analysis can be useful, but only when the lab, batch, method, and matching product details are clear.')
 ON CONFLICT (slug) DO UPDATE SET
+  name = EXCLUDED.name,
+  website = EXCLUDED.website,
   affiliate_status = EXCLUDED.affiliate_status,
   sponsor_status = EXCLUDED.sponsor_status,
   product_categories = EXCLUDED.product_categories,
+  coa_available = EXCLUDED.coa_available,
+  third_party_testing = EXCLUDED.third_party_testing,
+  batch_testing = EXCLUDED.batch_testing,
+  heavy_metal_testing = EXCLUDED.heavy_metal_testing,
+  purity_testing = EXCLUDED.purity_testing,
+  sterility_testing = EXCLUDED.sterility_testing,
   public_claim_risk = EXCLUDED.public_claim_risk,
   regulatory_risk = EXCLUDED.regulatory_risk,
   risk_label = EXCLUDED.risk_label,
@@ -193,6 +201,13 @@ ON CONFLICT (slug) DO UPDATE SET
   status = EXCLUDED.status,
   last_reviewed = EXCLUDED.last_reviewed,
   reviewer_notes = EXCLUDED.reviewer_notes;
+
+DELETE FROM content_drafts cd
+USING claims c
+WHERE
+  cd.claim_id = c.id
+  AND c.slug = 'tesamorelin-hiv-lipodystrophy-abdominal-fat'
+  AND cd.metadata ->> 'seed' = 'true';
 
 WITH claim AS (
   SELECT id FROM claims WHERE slug = 'tesamorelin-hiv-lipodystrophy-abdominal-fat'
@@ -221,15 +236,19 @@ SELECT
   draft.description,
   draft.article_body,
   true,
-  'Disclosure: Some links may be affiliate links. PeptideCheck may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.',
+  'Disclosure: Some links may be affiliate links. Peptide Fact Checks may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.',
   draft.status::content_status,
-  '{"seed": true}'::jsonb
+  CASE
+    WHEN draft.platform = 'website'
+      THEN '{"seed": true, "slug": "tesamorelin-weight-loss-context", "category": "research note"}'::jsonb
+    ELSE '{"seed": true}'::jsonb
+  END
 FROM claim
 CROSS JOIN (
   VALUES
-    ('website', 'claim_page', 'Tesamorelin for HIV-associated lipodystrophy: Evidence Check', NULL, NULL, 'Seeded claim page.', '# Tesamorelin for HIV-associated lipodystrophy: Evidence Check', 'published'),
-    ('instagram', 'reel_script', 'Tesamorelin evidence card', 'Everyone is asking whether tesamorelin is actually FDA-approved. The narrow answer: FDA labeling supports EGRIFTA WR for reducing excess abdominal fat in adults with HIV-associated lipodystrophy. It does not support ordinary weight-loss claims. Full evidence card is on PeptideCheck.', 'Tesamorelin claim check: supported only in the narrow labeled context. Grade A. Not a general weight-loss claim.', 'Instagram Reel draft.', NULL, 'approved'),
-    ('tiktok', 'reel_script', 'Tesamorelin TikTok evidence card', 'Tesamorelin has one important labeled context. EGRIFTA WR is indicated for reducing excess abdominal fat in adults with HIV-associated lipodystrophy. That is not the same as a broad weight-loss peptide claim. Evidence card on PeptideCheck.', 'Tesamorelin evidence check. Narrow FDA-labeled context, not a broad weight-loss claim.', 'TikTok draft.', NULL, 'approved'),
+    ('website', 'seo_article', 'Tesamorelin has a narrow evidence lane', NULL, NULL, 'Why tesamorelin''s FDA-labeled use should not be stretched into broad weight-loss or bodybuilding claims.', E'# Tesamorelin has a narrow evidence lane\n\n## The claim people usually stretch\nTesamorelin is often pulled into broad conversations about fat loss. The reviewed evidence lane is narrower: FDA labeling supports reducing excess abdominal fat in adults with HIV-associated lipodystrophy.\n\n## What Peptide Fact Checks publishes\nPeptide Fact Checks separates the labeled context from general wellness, bodybuilding, and ordinary weight-loss claims. A supported claim in one population does not automatically support a wider internet claim.\n\n## What this does not cover\nThis note is educational. It does not provide dosing guidance, protocols, a buying recommendation, or personalized medical advice.', 'published'),
+    ('instagram', 'reel_script', 'Tesamorelin evidence card', 'Everyone is asking whether tesamorelin is actually FDA-approved. The narrow answer: FDA labeling supports EGRIFTA WR for reducing excess abdominal fat in adults with HIV-associated lipodystrophy. It does not support ordinary weight-loss claims. Full evidence card is on Peptide Fact Checks.', 'Tesamorelin claim check: supported only in the narrow labeled context. Grade A. Not a general weight-loss claim.', 'Instagram Reel draft.', NULL, 'approved'),
+    ('tiktok', 'reel_script', 'Tesamorelin TikTok evidence card', 'Tesamorelin has one important labeled context. EGRIFTA WR is indicated for reducing excess abdominal fat in adults with HIV-associated lipodystrophy. That is not the same as a broad weight-loss peptide claim. Evidence card on Peptide Fact Checks.', 'Tesamorelin evidence check. Narrow FDA-labeled context, not a broad weight-loss claim.', 'TikTok draft.', NULL, 'approved'),
     ('newsletter', 'newsletter_brief', 'Tesamorelin evidence brief', NULL, 'Tesamorelin has a narrow FDA-labeled context; do not generalize it into ordinary weight-loss claims.', 'Newsletter brief.', NULL, 'approved')
 ) AS draft(platform, content_type, title, script, caption, description, article_body, status)
 ON CONFLICT DO NOTHING;
@@ -253,7 +272,7 @@ SELECT
   'lead-magnet',
   'testing-checklist-resource',
   true,
-  'Disclosure: Some links may be affiliate links. PeptideCheck may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.',
+  'Disclosure: Some links may be affiliate links. Peptide Fact Checks may earn a commission, but verdicts are based on evidence, transparency, and claim risk, not commission rate.',
   'approved',
   'published',
   CURRENT_DATE

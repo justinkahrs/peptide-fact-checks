@@ -1,0 +1,87 @@
+name: peptidefactchecks
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-peptidefactchecks}
+      POSTGRES_USER: ${POSTGRES_USER:-peptidefactchecks}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-peptidefactchecks} -d ${POSTGRES_DB:-peptidefactchecks}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://peptidefactchecks.com}
+      PUBLIC_BRAND_NAME: ${PUBLIC_BRAND_NAME:-Peptide Fact Checks}
+      DATABASE_URL: postgres://${POSTGRES_USER:-peptidefactchecks}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-peptidefactchecks}
+      WORKFLOW_API_KEY: ${WORKFLOW_API_KEY:?Set WORKFLOW_API_KEY}
+      PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES: ${PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES:-true}
+      PEPTIDECHECK_EMERGING_SOURCE_LIMIT: ${PEPTIDECHECK_EMERGING_SOURCE_LIMIT:-25}
+      PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT: ${PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT:-25}
+      PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS: ${PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS:-true}
+      VIDEO_WORKER_URL: ${VIDEO_WORKER_URL:-http://video-worker:4100}
+      MIXPOST_API_URL: ${MIXPOST_API_URL:-http://mixpost}
+      MIXPOST_API_TOKEN: ${MIXPOST_API_TOKEN:-}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+    networks:
+      default: {}
+      proxy:
+        aliases:
+          - peptide-fact-checks-web
+          - peptidefactchecks-web
+    labels:
+      - "traefik.enable=false"
+
+  video-worker:
+    build:
+      context: .
+      dockerfile: workers/video/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 4100
+      DATABASE_URL: postgres://${POSTGRES_USER:-peptidefactchecks}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-peptidefactchecks}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://peptidefactchecks.com}
+      RENDER_OUTPUT_DIR: /renders
+    volumes:
+      - render_data:/renders
+
+volumes:
+  postgres_data:
+  redis_data:
+  render_data:
+
+networks:
+  proxy:
+    external: true
+    name: proxy_network

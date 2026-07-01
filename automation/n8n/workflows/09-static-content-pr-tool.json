@@ -1,0 +1,324 @@
+{
+  "id": "pfc09staticcontentprtool",
+  "name": "TOOL - Generate Peptide Fact Checks Static Content PR",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ExecuteWorkflowTrigger",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const owner = $env.GITHUB_OWNER || 'justinkahrs';\nconst repo = $env.GITHUB_REPO || 'peptide-fact-checks';\n\nconst bundle = $json.bundle ?? $json.staticContentBundle ?? $json;\nconst generatedAt = bundle.generated_at ?? new Date().toISOString();\nconst timestamp = String(generatedAt).replace(/[:.]/g, '-');\nconst branchPrefix = $env.STATIC_CONTENT_BRANCH_PREFIX ?? 'peptide-fact-checks/content';\nconst baseBranch = $env.GITHUB_BASE_BRANCH ?? 'main';\nconst path = $env.STATIC_CONTENT_PATH ?? 'apps/web/src/content/public-data.json';\nconst content = `${JSON.stringify(bundle, null, 2)}\\n`;\nconst summary = {\n  peptides: bundle.peptides?.length ?? 0,\n  claims: bundle.claims?.length ?? 0,\n  vendors: bundle.vendors?.length ?? 0,\n  articles: bundle.articles?.length ?? 0,\n};\n\nreturn [{\n  json: {\n    owner,\n    repo,\n    baseBranch,\n    path,\n    branchName: `${branchPrefix}-${timestamp}`,\n    content,\n    contentBase64: Buffer.from(content, 'utf8').toString('base64'),\n    commitMessage: `chore(content): publish Peptide Fact Checks static data ${String(generatedAt).slice(0, 10)}`,\n    prTitle: `Publish Peptide Fact Checks static content ${String(generatedAt).slice(0, 10)}`,\n    prBody: [\n      'Automated static content export from the Peptide Fact Checks review database.',\n      '',\n      `Generated at: ${generatedAt}`,\n      '',\n      `- Peptides: ${summary.peptides}`,\n      `- Claims: ${summary.claims}`,\n      `- Vendor resources: ${summary.vendors}`,\n      `- Research notes: ${summary.articles}`,\n      '',\n      'Merge this PR to update the fully static Astro site and trigger Vercel deployment.'\n    ].join('\\n'),\n    summary,\n  }\n}];"
+      },
+      "id": "PrepareGitHubPayload",
+      "name": "Prepare GitHub Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{`https://api.github.com/repos/${$json.owner}/${$json.repo}/git/ref/heads/${$json.baseBranch}`}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "id": "GetBaseRef",
+      "name": "Get Base Branch Ref",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        -40
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "pqOQa7PKodGmuvRh",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{`https://api.github.com/repos/${$node['Prepare GitHub Payload'].json.owner}/${$node['Prepare GitHub Payload'].json.repo}/git/refs`}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "jsonBody": "={{ { ref: `refs/heads/${$node['Prepare GitHub Payload'].json.branchName}`, sha: $json.object.sha } }}",
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "specifyBody": "json"
+      },
+      "id": "CreateBranch",
+      "name": "Create Content Branch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        -40
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "pqOQa7PKodGmuvRh",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{`https://api.github.com/repos/${$node['Prepare GitHub Payload'].json.owner}/${$node['Prepare GitHub Payload'].json.repo}/contents/${$node['Prepare GitHub Payload'].json.path}?ref=${$node['Prepare GitHub Payload'].json.branchName}`}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "id": "GetExistingFile",
+      "name": "Get Existing Static File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        -40
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "githubApi": {
+          "id": "pqOQa7PKodGmuvRh",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $node['Prepare GitHub Payload'].json;\nconst existingBase64 = String($json.content ?? '').replace(/\\s/g, '');\nif (existingBase64 === payload.contentBase64) {\n  return [];\n}\n\nreturn [{\n  json: {\n    sha: $json.sha,\n    path: payload.path,\n    branchName: payload.branchName,\n    commitMessage: payload.commitMessage,\n    contentBase64: payload.contentBase64,\n  }\n}];"
+      },
+      "id": "SkipIfUnchanged",
+      "name": "Skip If Unchanged",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{`https://api.github.com/repos/${$node['Prepare GitHub Payload'].json.owner}/${$node['Prepare GitHub Payload'].json.repo}/contents/${$json.path}`}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "jsonBody": "={{ (() => { const body = { message: $json.commitMessage, content: $json.contentBase64, branch: $json.branchName }; if ($json.sha) body.sha = $json.sha; return body; })() }}",
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "specifyBody": "json"
+      },
+      "id": "CommitStaticFile",
+      "name": "Commit Static File",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        -40
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "pqOQa7PKodGmuvRh",
+          "name": "GitHub account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{`https://api.github.com/repos/${$node['Prepare GitHub Payload'].json.owner}/${$node['Prepare GitHub Payload'].json.repo}/pulls`}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "jsonBody": "={{ { title: $node['Prepare GitHub Payload'].json.prTitle, head: $node['Prepare GitHub Payload'].json.branchName, base: $node['Prepare GitHub Payload'].json.baseBranch, body: $node['Prepare GitHub Payload'].json.prBody, draft: false } }}",
+        "options": {
+          "timeout": 120000
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi",
+        "specifyBody": "json"
+      },
+      "id": "OpenPullRequest",
+      "name": "Open Static Content PR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2100,
+        -40
+      ],
+      "credentials": {
+        "githubApi": {
+          "id": "pqOQa7PKodGmuvRh",
+          "name": "GitHub account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Prepare GitHub Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare GitHub Payload": {
+      "main": [
+        [
+          {
+            "node": "Get Base Branch Ref",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Base Branch Ref": {
+      "main": [
+        [
+          {
+            "node": "Create Content Branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Content Branch": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Static File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Static File": {
+      "main": [
+        [
+          {
+            "node": "Skip If Unchanged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip If Unchanged": {
+      "main": [
+        [
+          {
+            "node": "Commit Static File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commit Static File": {
+      "main": [
+        [
+          {
+            "node": "Open Static Content PR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": true
+}

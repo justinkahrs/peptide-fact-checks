@@ -1,45 +1,91 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import {getVendorBySlug} from "../../lib/data";
+import {getVendorBySlug, getVendors} from "../../lib/data";
 import {formatDate, titleCase} from "../../lib/format";
+import {breadcrumbJsonLd, formatMetaDate, webpageJsonLd} from "../../lib/seo";
+
+export const prerender = true;
+
+export const getStaticPaths = async () => {
+  const vendors = await getVendors();
+  return vendors.map((vendor) => ({params: {slug: vendor.slug}}));
+};
 
 const vendor = await getVendorBySlug(Astro.params.slug ?? "");
 
 if (!vendor) {
   return Astro.redirect("/404");
 }
+
+const isResourceOnly = vendor.risk_label === "resource_only";
+const pageTitle = isResourceOnly ? vendor.name : `${vendor.name} vendor transparency review`;
+const description = isResourceOnly
+  ? `${vendor.name} from Peptide Fact Checks: how to read peptide vendor claims, testing signals, and transparency gaps.`
+  : `Peptide Fact Checks vendor transparency review for ${vendor.name}, including testing signals, affiliate status, claim risk, and review date.`;
+const path = `/vendors/${vendor.slug}`;
 ---
 
-<BaseLayout title={`${vendor.name} Transparency Review`} description={`Vendor transparency review for ${vendor.name}.`}>
+<BaseLayout
+  title={pageTitle}
+  description={description}
+  robots={isResourceOnly ? "noindex, follow" : undefined}
+  jsonLd={[
+    webpageJsonLd({
+      title: pageTitle,
+      description,
+      path,
+      type: "Article",
+      dateModified: formatMetaDate(vendor.last_reviewed),
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Vendor transparency", path},
+    ]),
+  ]}
+>
   <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
     <section class="grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
       <div>
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Vendor transparency review</p>
-        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">{vendor.name}</h1>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">
+          {isResourceOnly ? "Vendor transparency resource" : "Vendor transparency review"}
+        </p>
+        <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">{vendor.name}</h1>
         <p class="mt-5 max-w-2xl text-lg leading-8 text-zinc-600">{vendor.reviewer_notes}</p>
       </div>
-      <dl class="grid gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] text-sm">
-        <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
-          <dt class="text-zinc-500">Affiliate status</dt>
-          <dd class="font-semibold text-zinc-950">{titleCase(vendor.affiliate_status)}</dd>
+      {isResourceOnly ? (
+        <div class="border border-[var(--pc-line)] bg-white p-5">
+          <h2 class="text-lg font-semibold">Before trusting a vendor page</h2>
+          <ul class="mt-5 grid gap-3 text-sm leading-6 text-zinc-600">
+            <li>Check whether claims stay inside educational or cosmetic boundaries.</li>
+            <li>Look for batch-specific third-party testing, not generic purity screenshots.</li>
+            <li>Separate affiliate incentives from evidence and transparency signals.</li>
+            <li>Be cautious with research-use-only language presented like consumer safety proof.</li>
+          </ul>
         </div>
-        <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
-          <dt class="text-zinc-500">Claim risk</dt>
-          <dd class="font-semibold text-zinc-950">{titleCase(vendor.public_claim_risk)}</dd>
-        </div>
-        <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
-          <dt class="text-zinc-500">Regulatory risk</dt>
-          <dd class="font-semibold text-zinc-950">{titleCase(vendor.regulatory_risk)}</dd>
-        </div>
-        <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
-          <dt class="text-zinc-500">Editorial score</dt>
-          <dd class="font-semibold text-zinc-950">{vendor.editorial_score ?? "Not scored"}</dd>
-        </div>
-        <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
-          <dt class="text-zinc-500">Last reviewed</dt>
-          <dd class="font-semibold text-zinc-950">{formatDate(vendor.last_reviewed)}</dd>
-        </div>
-      </dl>
+      ) : (
+        <dl class="grid gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] text-sm">
+          <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
+            <dt class="text-zinc-500">Affiliate status</dt>
+            <dd class="font-semibold text-zinc-950">{titleCase(vendor.affiliate_status)}</dd>
+          </div>
+          <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
+            <dt class="text-zinc-500">Claim risk</dt>
+            <dd class="font-semibold text-zinc-950">{titleCase(vendor.public_claim_risk)}</dd>
+          </div>
+          <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
+            <dt class="text-zinc-500">Regulatory risk</dt>
+            <dd class="font-semibold text-zinc-950">{titleCase(vendor.regulatory_risk)}</dd>
+          </div>
+          <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
+            <dt class="text-zinc-500">Editorial score</dt>
+            <dd class="font-semibold text-zinc-950">{vendor.editorial_score ?? "Not scored"}</dd>
+          </div>
+          <div class="grid grid-cols-[1fr_1fr] bg-white p-4">
+            <dt class="text-zinc-500">Last reviewed</dt>
+            <dd class="font-semibold text-zinc-950">{formatDate(vendor.last_reviewed)}</dd>
+          </div>
+        </dl>
+      )}
     </section>
 
     <section class="mt-12 grid gap-6 md:grid-cols-3">
@@ -56,4 +102,3 @@ if (!vendor) {
     </section>
   </main>
 </BaseLayout>
-

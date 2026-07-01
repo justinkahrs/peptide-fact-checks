@@ -24,8 +24,11 @@ const inferOutcome = (text: string) => {
   const lower = text.toLowerCase();
   if (/tendon|shoulder|injury|recovery|heal/.test(lower)) return "injury recovery";
   if (/fat|lipodystrophy|visceral|abdominal/.test(lower)) return "abdominal fat reduction in HIV-associated lipodystrophy";
+  if (/obesity|weight|glucose|diabetes|metabolic|insulin|appetite/.test(lower)) return "metabolic health";
+  if (/growth hormone|ghrh|ghrp|igf-?1|secretagogue/.test(lower)) return "growth hormone signaling";
   if (/skin|wrinkle|hair/.test(lower)) return "skin or hair appearance";
   if (/focus|cognition|memory|brain/.test(lower)) return "cognition";
+  if (/immune|inflammation|cancer|tumou?r|arthritis|autoimmune/.test(lower)) return "disease-adjacent outcomes";
   if (/sleep|aging|longevity/.test(lower)) return "aging or sleep";
   return "general wellness";
 };
@@ -113,6 +116,40 @@ export const gradeEvidence = (claim: ExtractedClaim, evidence: EvidenceItem[]): 
     (item) => item.regulatoryDocument && item.humanStudy && item.qualityScore >= 90,
   );
   const hasOnlyPlaceholder = evidence.every((item) => item.sourceType === "search_log");
+  const humanClinicalEvidence = evidence.filter((item) =>
+    ["randomized_human_trial", "non_randomized_human_study"].includes(item.sourceType),
+  );
+  const randomizedEvidence = evidence.filter((item) => item.sourceType === "randomized_human_trial");
+  const hasAnimalOrInVitroEvidence = evidence.some((item) => item.animalStudy || item.inVitro);
+  const hasReviewEvidence = evidence.some((item) => item.sourceType === "review_article");
+  const claimText = claim.claimText.toLowerCase();
+
+  if (
+    claim.claimType === "safety" &&
+    (claim.riskLevel === "critical" || claim.riskFlags.includes("unsafe_certainty_language"))
+  ) {
+    return {
+      evidenceGrade: "F",
+      verdict: "risky",
+      confidenceScore: Math.max(70, Math.min(90, evidence.length * 12 + 50)),
+      explanation:
+        "The retrieved source trail raises enough safety or unregulated-use concern that a blanket safety claim should not be published as true. Public language should flag the claim as risky and avoid normalizing use.",
+      riskLevel: "critical",
+      regulatoryRisk: "high",
+    };
+  }
+
+  if (claim.peptideSlug === "tesamorelin" && /general weight loss|weight-loss|weight loss/.test(claimText)) {
+    return {
+      evidenceGrade: "F",
+      verdict: "misleading",
+      confidenceScore: hasRegulatoryApproval ? 90 : 76,
+      explanation:
+        "Retrieved regulatory and clinical sources support tesamorelin only in a narrow HIV-associated lipodystrophy context. General weight-loss claims are misleading and should not be generalized from that evidence.",
+      riskLevel: "high",
+      regulatoryRisk: "high",
+    };
+  }
 
   if (hasRegulatoryApproval) {
     return {
@@ -133,6 +170,66 @@ export const gradeEvidence = (claim: ExtractedClaim, evidence: EvidenceItem[]): 
       confidenceScore: 38,
       explanation:
         "The dry-run pipeline did not attach sufficient approved evidence. A reviewer must add and verify sources before public publication.",
+      riskLevel: claim.riskLevel,
+      regulatoryRisk: claim.riskFlags.includes("regulatory_claim") ? "high" : "medium",
+    };
+  }
+
+  if (claim.claimType === "mechanism" && humanClinicalEvidence.some((item) => item.qualityScore >= 70)) {
+    return {
+      evidenceGrade: "B",
+      verdict: "supported",
+      confidenceScore: 74,
+      explanation:
+        "Retrieved human evidence supports the narrow biomarker or mechanism claim. This does not establish broader clinical outcomes, body-composition claims, anti-aging claims, dosing guidance, or self-use protocols.",
+      riskLevel: claim.riskLevel,
+      regulatoryRisk: claim.riskFlags.includes("regulatory_claim") ? "high" : "medium",
+    };
+  }
+
+  if (claim.claimType === "efficacy" && randomizedEvidence.length >= 2) {
+    return {
+      evidenceGrade: "B",
+      verdict: "promising_but_unproven",
+      confidenceScore: 72,
+      explanation:
+        "Retrieved human trial evidence is relevant, but the public claim still requires careful population, outcome, product-form, and regulatory-context limits before it can be generalized.",
+      riskLevel: claim.riskLevel,
+      regulatoryRisk: claim.riskFlags.includes("regulatory_claim") ? "high" : "medium",
+    };
+  }
+
+  if (claim.claimType === "efficacy" && humanClinicalEvidence.length > 0) {
+    return {
+      evidenceGrade: "C",
+      verdict: "limited_evidence",
+      confidenceScore: 58,
+      explanation:
+        "Retrieved human evidence is relevant but limited for the exact public claim. The claim should be framed cautiously and should not be turned into dosing, product, or treatment guidance.",
+      riskLevel: claim.riskLevel,
+      regulatoryRisk: claim.riskFlags.includes("regulatory_claim") ? "high" : "medium",
+    };
+  }
+
+  if (hasAnimalOrInVitroEvidence && !humanClinicalEvidence.length) {
+    return {
+      evidenceGrade: claimText.includes("lifespan") || claimText.includes("longevity") ? "F" : "D",
+      verdict: claimText.includes("lifespan") || claimText.includes("longevity") ? "unsupported" : "mostly_animal_evidence",
+      confidenceScore: 42,
+      explanation:
+        "The retrieved source trail is mostly animal, in-vitro, mechanistic, or review-level evidence. That is not enough to support the claim as a proven human outcome.",
+      riskLevel: claim.riskLevel,
+      regulatoryRisk: claim.riskFlags.includes("regulatory_claim") ? "high" : "medium",
+    };
+  }
+
+  if (hasReviewEvidence) {
+    return {
+      evidenceGrade: "C",
+      verdict: "limited_evidence",
+      confidenceScore: 52,
+      explanation:
+        "Retrieved review evidence is relevant but does not by itself prove the exact public claim. The claim needs human outcome evidence and reviewer interpretation before stronger language is appropriate.",
       riskLevel: claim.riskLevel,
       regulatoryRisk: claim.riskFlags.includes("regulatory_claim") ? "high" : "medium",
     };
@@ -159,7 +256,7 @@ export const generateContent = (
     .map((item) => `- ${item.title}: ${item.url}`)
     .join("\n");
 
-  const articleTitle = `${claim.peptideName} for ${claim.outcome}: Evidence Check`;
+  const articleTitle = `${claim.peptideName} for ${claim.outcome}: evidence check`;
   const verdictText = grade.verdict.replaceAll("_", " ");
 
   return {
@@ -175,18 +272,18 @@ ${grade.evidenceGrade}
 ## Claim
 ${claim.claimText}
 
-## What the Evidence Shows
+## What the evidence shows
 ${grade.explanation}
 
-## Risks and Unknowns
+## Risks and unknowns
 This page is educational and does not provide dosing, self-administration instructions, or personalized medical advice.
 
-## Sources
+## Source trail
 ${sourceLine || "- Evidence source review is required before publication."}
 `,
-    reelScript: `Everyone is asking whether ${claim.peptideName} really helps with ${claim.outcome}. The atomic claim is: ${claim.claimText} Evidence grade: ${grade.evidenceGrade}. Verdict: ${verdictText}. The important caveat: internet claims are not the same as verified clinical evidence. Full evidence card is on PeptideCheck.`,
-    instagramCaption: `${claim.peptideName} claim check: ${verdictText}. Evidence grade: ${grade.evidenceGrade}. Read the full evidence card before treating online anecdotes like clinical evidence.\n\n${DEFAULT_DISCLOSURE}`,
-    tiktokCaption: `${claim.peptideName} evidence check: ${verdictText}. Grade ${grade.evidenceGrade}. Full source card on PeptideCheck.`,
+    reelScript: `People are asking whether ${claim.peptideName} helps with ${claim.outcome}. The claim: ${claim.claimText} Evidence grade: ${grade.evidenceGrade}. Verdict: ${verdictText}. Internet claims are not the same as verified clinical evidence. Full evidence check is on Peptide Fact Checks.`,
+    instagramCaption: `${claim.peptideName} claim check: ${verdictText}. Evidence grade: ${grade.evidenceGrade}. Read the full evidence check before treating online anecdotes like clinical evidence.\n\n${DEFAULT_DISCLOSURE}`,
+    tiktokCaption: `${claim.peptideName} evidence check: ${verdictText}. Grade ${grade.evidenceGrade}. Full source trail on Peptide Fact Checks.`,
     newsletterBrief: `${claim.peptideName}: ${claim.claimText} Verdict: ${verdictText}. Grade: ${grade.evidenceGrade}.`,
     disclosureRequired: true,
     disclosureText: DEFAULT_DISCLOSURE,
@@ -219,4 +316,3 @@ export const runDryRunPipeline = (source: SourceInput) => {
     content,
   };
 };
-

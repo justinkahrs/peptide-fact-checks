@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {getArticles} from "../../lib/data";
+import {breadcrumbJsonLd, webpageJsonLd} from "../../lib/seo";
+import {formatDate} from "../../lib/format";
+
+const articles = await getArticles();
+const title = "Peptide research notes";
+const description =
+  "Research notes from Peptide Fact Checks that turn reviewed peptide claims, source updates, and regulatory context into readable summaries.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    webpageJsonLd({
+      title,
+      description,
+      path: "/posts",
+      type: "CollectionPage",
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Research notes", path: "/posts"},
+    ]),
+  ]}
+>
+  <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+    <section class="grid gap-10 border-b border-[var(--pc-line)] pb-10 md:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Research notes</p>
+        <h1 class="mt-4 text-4xl font-semibold text-zinc-950 md:text-6xl">Peptide updates without the hype loop</h1>
+      </div>
+      <div class="pc-prose max-w-3xl">
+        <p>
+          These notes turn reviewed database entries into plain-English updates. They are generated only from stored sources, claim reviews, and approved editorial notes.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] md:grid-cols-2">
+      {articles.map((article) => (
+        <a class="bg-white p-6 transition hover:bg-[var(--pc-bg)] active:translate-y-px" href={`/posts/${article.slug}`}>
+          <span class="block text-xs uppercase tracking-[0.14em] text-zinc-500">{article.category}</span>
+          <span class="mt-4 block text-2xl font-semibold text-zinc-950">{article.title}</span>
+          <span class="mt-3 block text-sm leading-6 text-zinc-600">{article.description}</span>
+          <span class="mt-6 block text-sm text-zinc-500">Reviewed {formatDate(article.last_reviewed)}</span>
+        </a>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

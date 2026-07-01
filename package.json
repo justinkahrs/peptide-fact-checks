@@ -2,7 +2,7 @@
   "name": "peptidecheck",
   "version": "0.1.0",
   "private": true,
-  "description": "PeptideCheck evidence-first peptide fact-checking media engine.",
+  "description": "Peptide Fact Checks evidence-first peptide fact-checking media engine.",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -11,12 +11,14 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
+    "build:vercel": "npm -w @peptidecheck/web run build:static && rm -rf .vercel/output && mkdir -p .vercel/output/static && cp -R apps/web/dist/. .vercel/output/static && printf '{\"version\":3}\\n' > .vercel/output/config.json",
     "dev:web": "npm -w @peptidecheck/web run dev",
     "dev:video": "npm -w @peptidecheck/video-worker run dev",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "db:migrate": "npm -w @peptidecheck/database run migrate",
-    "db:seed": "npm -w @peptidecheck/database run seed"
+    "db:seed": "npm -w @peptidecheck/database run seed",
+    "content:export-static": "tsx scripts/export-static-content.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -26,6 +28,9 @@
     "vitest": "^4.1.9"
   },
   "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "^6.3.0"
+    },
     "yaml": "^2.8.3"
   },
   "engines": {

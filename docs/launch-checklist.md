@@ -1,4 +1,4 @@
-# PeptideCheck Launch Checklist
+# Peptide Fact Checks Launch Checklist
 
 ## Phase 0 Accounts
 

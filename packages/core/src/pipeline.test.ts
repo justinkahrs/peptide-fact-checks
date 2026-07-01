@@ -3,7 +3,7 @@ import {BPC157_DRY_RUN_SOURCE, TESAMORELIN_DRY_RUN_SOURCE} from "./fixtures";
 import {detectRiskFlags, publishBlocksForClaim} from "./compliance";
 import {extractClaims, gradeEvidence, retrieveEvidence, runDryRunPipeline} from "./pipeline";
 
-describe("PeptideCheck deterministic pipeline", () => {
+describe("Peptide Fact Checks deterministic pipeline", () => {
   it("extracts an atomic tesamorelin claim and grades the labeled context", () => {
     const result = runDryRunPipeline(TESAMORELIN_DRY_RUN_SOURCE);
 

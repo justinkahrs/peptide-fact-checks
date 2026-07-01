@@ -1,0 +1,83 @@
+{
+  "id": "pfc08researchautopilot",
+  "name": "Peptide Fact Checks 08 - Research Autopilot",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ManualTrigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, -160]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "Schedule",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 80]
+    },
+    {
+      "parameters": {
+        "jsCode": "const boolFromEnv = (value, fallback) => {\n  if (value === undefined || value === null || value === '') return fallback;\n  return ['1', 'true', 'yes', 'on'].includes(String(value).toLowerCase());\n};\n\nreturn [{ json: {\n  maxPerPeptide: Number($env.PEPTIDECHECK_DISCOVERY_LIMIT ?? 5),\n  includeEmergingPeptides: boolFromEnv($env.PEPTIDECHECK_DISCOVER_EMERGING_PEPTIDES, true),\n  maxEmergingSources: Number($env.PEPTIDECHECK_EMERGING_SOURCE_LIMIT ?? 25),\n  maxClaimsToCheck: Number($env.PEPTIDECHECK_AUTOPILOT_CLAIM_LIMIT ?? 25),\n  generateDrafts: true,\n  autoPublishSafeClaims: boolFromEnv($env.PEPTIDECHECK_AUTO_PUBLISH_SAFE_CLAIMS, false),\n  requestStaticExport: true\n} }];"
+      },
+      "id": "BuildAutopilotRequest",
+      "name": "Build Autopilot Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [280, -40]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/research-autopilot",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{$json}}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "RunResearchAutopilot",
+      "name": "Run Research Autopilot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, -40]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Build Autopilot Request", "type": "main", "index": 0}]]
+    },
+    "Every 6 Hours": {
+      "main": [[{"node": "Build Autopilot Request", "type": "main", "index": 0}]]
+    },
+    "Build Autopilot Request": {
+      "main": [[{"node": "Run Research Autopilot", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Detroit"
+  },
+  "active": true
+}

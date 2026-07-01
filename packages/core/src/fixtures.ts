@@ -6,7 +6,7 @@ export const TESAMORELIN_DRY_RUN_SOURCE: SourceInput = {
   body: "A reader asked whether Egrifta WR, also known as tesamorelin, is FDA approved for reducing excess abdominal fat in adults with HIV-associated lipodystrophy.",
   platform: "manual",
   sourceType: "manual_submission",
-  author: "PeptideCheck seed",
+  author: "Peptide Fact Checks seed",
   metadata: {
     dryRun: true,
     priority: "internal_alpha",
@@ -19,7 +19,7 @@ export const BPC157_DRY_RUN_SOURCE: SourceInput = {
   body: "People are claiming BPC-157 speeds tendon and shoulder injury recovery in humans, but the post is anecdotal and includes injection chatter.",
   platform: "manual",
   sourceType: "manual_submission",
-  author: "PeptideCheck seed",
+  author: "Peptide Fact Checks seed",
   metadata: {
     dryRun: true,
     priority: "review_required",

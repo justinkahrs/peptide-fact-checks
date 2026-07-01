@@ -1,6 +1,10 @@
 import type {APIRoute} from "astro";
 import {query} from "../../lib/db";
 
+export const prerender = process.env.PEPTIDECHECK_STATIC_SITE === "1";
+
+export const getStaticPaths = process.env.PEPTIDECHECK_STATIC_SITE === "1" ? () => [] : undefined;
+
 export const GET: APIRoute = async ({params, request, clientAddress}) => {
   const placementId = params.placementId;
   if (!placementId) return new Response("Missing placement", {status: 400});
@@ -61,4 +65,3 @@ export const GET: APIRoute = async ({params, request, clientAddress}) => {
     return Response.redirect(new URL("/disclosures", request.url), 302);
   }
 };
-

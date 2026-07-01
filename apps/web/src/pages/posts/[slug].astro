@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {getArticleBySlug, getArticles, getClaimBySlug, getPeptideBySlug} from "../../lib/data";
+import {formatDate} from "../../lib/format";
+import {breadcrumbJsonLd, formatMetaDate, webpageJsonLd} from "../../lib/seo";
+
+export const prerender = true;
+
+export const getStaticPaths = async () => {
+  const articles = await getArticles();
+  return articles.map((article) => ({params: {slug: article.slug}}));
+};
+
+const article = await getArticleBySlug(Astro.params.slug ?? "");
+
+if (!article) {
+  return Astro.redirect("/404");
+}
+
+const relatedClaims = (await Promise.all(article.related_claim_slugs.map((slug) => getClaimBySlug(slug)))).filter(Boolean);
+const relatedPeptides = (await Promise.all(article.related_peptide_slugs.map((slug) => getPeptideBySlug(slug)))).filter(Boolean);
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  ogType="article"
+  jsonLd={[
+    webpageJsonLd({
+      title: article.title,
+      description: article.description,
+      path: `/posts/${article.slug}`,
+      type: "Article",
+      dateModified: formatMetaDate(article.last_reviewed),
+    }),
+    breadcrumbJsonLd([
+      {name: "Home", path: "/"},
+      {name: "Research notes", path: "/posts"},
+      {name: article.title, path: `/posts/${article.slug}`},
+    ]),
+  ]}
+>
+  <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+    <article class="grid gap-10 md:grid-cols-[0.72fr_1.28fr]">
+      <aside>
+        <div class="border border-[var(--pc-line)] bg-white p-5">
+          <p class="text-sm uppercase tracking-[0.16em] text-zinc-500">{article.category}</p>
+          <dl class="mt-8 grid gap-4 text-sm">
+            <div>
+              <dt class="text-zinc-500">Published</dt>
+              <dd class="mt-1 font-semibold text-zinc-950">{formatDate(article.published_at)}</dd>
+            </div>
+            <div>
+              <dt class="text-zinc-500">Last reviewed</dt>
+              <dd class="mt-1 font-semibold text-zinc-950">{formatDate(article.last_reviewed)}</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Research note</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-zinc-950 md:text-5xl">{article.title}</h1>
+        <p class="mt-6 max-w-3xl text-lg leading-8 text-zinc-600">{article.description}</p>
+
+        <div class="pc-prose mt-10 max-w-3xl">
+          {article.sections.map((section) => (
+            <section class="mt-10">
+              <h2 class="text-2xl font-semibold">{section.heading}</h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
+        </div>
+
+        {relatedClaims.length > 0 && (
+          <section class="mt-12 border-t border-[var(--pc-line)] pt-8">
+            <h2 class="text-2xl font-semibold">Related evidence checks</h2>
+            <div class="mt-5 grid gap-3">
+              {relatedClaims.map((claim: any) => (
+                <a class="border border-[var(--pc-line)] bg-white p-4 transition hover:bg-[var(--pc-bg)]" href={`/claims/${claim.slug}`}>
+                  <span class="block font-semibold text-zinc-950">{claim.claim_text}</span>
+                  <span class="mt-2 block text-sm text-zinc-600">Grade {claim.evidence_grade}. Verdict: {claim.verdict.replaceAll("_", " ")}.</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {relatedPeptides.length > 0 && (
+          <section class="mt-10 border-t border-[var(--pc-line)] pt-8">
+            <h2 class="text-2xl font-semibold">Related peptides</h2>
+            <div class="mt-5 flex flex-wrap gap-3">
+              {relatedPeptides.map((peptide: any) => (
+                <a class="border border-[var(--pc-line)] bg-white px-4 py-3 text-sm font-semibold transition hover:bg-[var(--pc-bg)]" href={`/peptides/${peptide.slug}`}>
+                  {peptide.name}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {article.sources.length > 0 && (
+          <section class="mt-10 border border-[var(--pc-line)] bg-white p-5">
+            <h2 class="text-lg font-semibold">Sources</h2>
+            <div class="mt-4 grid gap-2 text-sm">
+              {article.sources.map((source) => (
+                <a class="text-[var(--pc-accent)] underline underline-offset-4" href={source.url} target="_blank" rel="noopener">{source.title}</a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </article>
+  </main>
+</BaseLayout>
