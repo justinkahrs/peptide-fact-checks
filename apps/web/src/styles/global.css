@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --pc-ink: #161a18;
+  --pc-muted: #66706a;
+  --pc-line: #dfe5df;
+  --pc-bg: #f7f8f4;
+  --pc-surface: #ffffff;
+  --pc-accent: #2f6f55;
+  --pc-accent-soft: #dbe9df;
+}
+
+html {
+  min-width: 320px;
+  background: var(--pc-bg);
+  color: var(--pc-ink);
+  font-family:
+    "Geist",
+    "Satoshi",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.pc-prose :where(h1, h2, h3) {
+  color: var(--pc-ink);
+  letter-spacing: 0;
+}
+
+.pc-prose :where(p, li) {
+  color: #4f5a54;
+  line-height: 1.75;
+}
+
+.pc-prose :where(a) {
+  color: var(--pc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pc-fine-grid {
+  background-image:
+    linear-gradient(rgba(22, 26, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 26, 24, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+

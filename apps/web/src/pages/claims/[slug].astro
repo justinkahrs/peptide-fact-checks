@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GradeBadge from "../../components/GradeBadge.astro";
+import {getClaimBySlug} from "../../lib/data";
+import {fallbackDisclosure} from "../../lib/fallback";
+import {formatDate, titleCase} from "../../lib/format";
+
+const claim = await getClaimBySlug(Astro.params.slug ?? "");
+
+if (!claim) {
+  return Astro.redirect("/404");
+}
+
+const evidence = Array.isArray(claim.evidence) ? claim.evidence : [];
+---
+
+<BaseLayout title={`${claim.peptide_name} Evidence Check`} description={claim.claim_text}>
+  <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+    <div class="grid gap-10 md:grid-cols-[0.72fr_1.28fr]">
+      <aside class="md:sticky md:top-6">
+        <div class="border border-[var(--pc-line)] bg-white p-5">
+          <p class="text-sm uppercase tracking-[0.16em] text-zinc-500">Evidence Grade</p>
+          <div class="mt-4">
+            <GradeBadge grade={claim.evidence_grade} />
+          </div>
+          <dl class="mt-8 grid gap-4 text-sm">
+            <div>
+              <dt class="text-zinc-500">Verdict</dt>
+              <dd class="mt-1 font-semibold text-zinc-950">{titleCase(claim.verdict)}</dd>
+            </div>
+            <div>
+              <dt class="text-zinc-500">Risk level</dt>
+              <dd class="mt-1 font-semibold text-zinc-950">{titleCase(claim.risk_level)}</dd>
+            </div>
+            <div>
+              <dt class="text-zinc-500">Last reviewed</dt>
+              <dd class="mt-1 font-semibold text-zinc-950">{formatDate(claim.last_reviewed)}</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+
+      <article>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">
+          {claim.peptide_name} claim page
+        </p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-zinc-950 md:text-5xl">
+          {claim.claim_text}
+        </h1>
+        <div class="pc-prose mt-8 max-w-3xl">
+          <h2 class="text-2xl font-semibold">Verdict</h2>
+          <p>{titleCase(claim.verdict)}. {claim.reviewer_notes}</p>
+
+          <h2 class="mt-10 text-2xl font-semibold">Claim</h2>
+          <p>{claim.claim_text}</p>
+
+          <h2 class="mt-10 text-2xl font-semibold">What the Evidence Shows</h2>
+          <p>
+            This page only supports the reviewed claim as written. It does not provide dosing, self-administration instructions, or personal medical advice.
+          </p>
+
+          <h2 class="mt-10 text-2xl font-semibold">Human Evidence</h2>
+          <p>
+            Evidence is shown below by source type and quality score. Broader uses require separate claim-level review.
+          </p>
+        </div>
+
+        <section class="mt-10 border-t border-[var(--pc-line)]">
+          {evidence.map((item) => (
+            <div class="grid gap-3 border-b border-[var(--pc-line)] py-5 md:grid-cols-[1fr_auto]">
+              <div>
+                <h3 class="font-semibold text-zinc-950">{item.title}</h3>
+                <p class="mt-2 text-sm leading-6 text-zinc-600">{item.summary}</p>
+                <a class="mt-3 inline-block text-sm font-medium text-[var(--pc-accent)]" href={item.url} rel="nofollow noopener" target="_blank">
+                  Source
+                </a>
+              </div>
+              <div class="text-sm text-zinc-500">{titleCase(item.source_type)}</div>
+            </div>
+          ))}
+        </section>
+
+        <section class="mt-10 border border-[var(--pc-line)] bg-white p-5">
+          <h2 class="text-lg font-semibold">Disclosure</h2>
+          <p class="mt-2 text-sm leading-6 text-zinc-600">{fallbackDisclosure}</p>
+        </section>
+      </article>
+    </div>
+  </main>
+</BaseLayout>
+

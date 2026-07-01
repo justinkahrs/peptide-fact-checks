@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Evidence Grading Methodology" description="How PeptideCheck grades peptide claims.">
+  <main class="mx-auto max-w-5xl px-4 py-12 md:px-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Methodology</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">How claims are graded</h1>
+    <div class="pc-prose mt-10">
+      <p>Every viral claim is reduced to an atomic claim before evidence review. Public claims require a verdict, evidence grade, source list, approval timestamp, and last-reviewed date.</p>
+      <h2 class="mt-10 text-2xl font-semibold">Grades</h2>
+      <ul>
+        <li>A: Strong human clinical or approved-label evidence for the exact claim context.</li>
+        <li>B: Limited human evidence.</li>
+        <li>C: Animal, in vitro, or mechanistic evidence only.</li>
+        <li>D: Anecdotal, influencer, vendor, or insufficient evidence only.</li>
+        <li>F: Contradicted, misleading, unsafe, or unsupported.</li>
+        <li>R: Regulatory concern or restricted claim.</li>
+      </ul>
+      <h2 class="mt-10 text-2xl font-semibold">Publishing gates</h2>
+      <p>High-risk health, legal, regulatory, dosing, route, and vendor claims require human approval. Dosing and self-administration instructions are excluded from public content.</p>
+    </div>
+  </main>
+</BaseLayout>
+

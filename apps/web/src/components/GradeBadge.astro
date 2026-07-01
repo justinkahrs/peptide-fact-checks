@@ -1,0 +1,14 @@
+---
+import {gradeTone} from "../lib/format";
+
+type Props = {
+  grade?: string | null;
+};
+
+const {grade} = Astro.props;
+---
+
+<span class:list={["inline-flex min-w-10 items-center justify-center border px-2.5 py-1 text-sm font-semibold", gradeTone(grade)]}>
+  {grade ?? "NR"}
+</span>
+

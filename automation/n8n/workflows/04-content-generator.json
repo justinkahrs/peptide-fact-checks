@@ -1,0 +1,47 @@
+{
+  "name": "PeptideCheck 04 - Content Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "peptidecheck/content-generate",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Content Generate Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/content-generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "x-api-key", "value": "={{$env.WORKFLOW_API_KEY}}"}
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { claimId: $json.body.claimId } }}",
+        "options": {"timeout": 120000}
+      },
+      "id": "ContentApi",
+      "name": "Content API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0]
+    }
+  ],
+  "connections": {
+    "Content Generate Webhook": {
+      "main": [[{"node": "Content API", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Detroit"},
+  "active": false
+}
+

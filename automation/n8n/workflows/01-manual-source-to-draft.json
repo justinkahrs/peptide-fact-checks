@@ -1,0 +1,218 @@
+{
+  "name": "PeptideCheck 01 - Manual Source To Draft",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ManualTrigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  title: 'People are asking if tesamorelin is actually FDA-approved for HIV-associated lipodystrophy',\n  url: 'https://peptidefactchecks.com/manual/tesamorelin-demo',\n  body: 'A reader asked whether Egrifta WR, also known as tesamorelin, is FDA approved for reducing excess abdominal fat in adults with HIV-associated lipodystrophy.',\n  platform: 'manual',\n  sourceType: 'manual_submission',\n  author: 'n8n dry run',\n  metadata: { dryRun: true, viralityScore: 25 }\n} }];"
+      },
+      "id": "BuildDryRunSource",
+      "name": "Build Dry Run Source",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/manual-source",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{$json}}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "IngestSource",
+      "name": "Ingest Source + Extract Claims",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const claim = $json.claims?.[0];\nif (!claim?.id) throw new Error('No claim returned from ingestion');\nreturn [{ json: { claimId: claim.id, sourceId: $json.sourceId, claim } }];"
+      },
+      "id": "PickClaim",
+      "name": "Pick First Claim",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/evidence-check",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { claimId: $json.claimId } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "EvidenceCheck",
+      "name": "Evidence Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1040, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { claimId: $json.claimId, evidenceCount: $json.evidence?.length ?? 0, grade: $json.grade?.evidenceGrade } }];"
+      },
+      "id": "PrepareContentRequest",
+      "name": "Prepare Content Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1300, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/content-generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { claimId: $json.claimId } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "GenerateContent",
+      "name": "Generate Content Drafts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const draftIds = $json.draftIds ?? [];\nconst contentId = draftIds[1] ?? draftIds[0];\nif (!contentId) throw new Error('No content drafts returned');\nreturn [{ json: { claimId: $json.claimId, contentId, draftIds } }];"
+      },
+      "id": "PickVideoDraft",
+      "name": "Pick Video Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1820, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/render-request",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { contentId: $json.contentId } }}",
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "RenderVideo",
+      "name": "Render Vertical Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2080, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/publish-draft",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{$env.WORKFLOW_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { contentId: $json.contentId, mode: 'dry_run' } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "CreateSocialDraft",
+      "name": "Create Mixpost Draft Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [2340, 0]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{"node": "Build Dry Run Source", "type": "main", "index": 0}]]
+    },
+    "Build Dry Run Source": {
+      "main": [[{"node": "Ingest Source + Extract Claims", "type": "main", "index": 0}]]
+    },
+    "Ingest Source + Extract Claims": {
+      "main": [[{"node": "Pick First Claim", "type": "main", "index": 0}]]
+    },
+    "Pick First Claim": {
+      "main": [[{"node": "Evidence Check", "type": "main", "index": 0}]]
+    },
+    "Evidence Check": {
+      "main": [[{"node": "Prepare Content Request", "type": "main", "index": 0}]]
+    },
+    "Prepare Content Request": {
+      "main": [[{"node": "Generate Content Drafts", "type": "main", "index": 0}]]
+    },
+    "Generate Content Drafts": {
+      "main": [[{"node": "Pick Video Draft", "type": "main", "index": 0}]]
+    },
+    "Pick Video Draft": {
+      "main": [[{"node": "Render Vertical Video", "type": "main", "index": 0}]]
+    },
+    "Render Vertical Video": {
+      "main": [[{"node": "Create Mixpost Draft Record", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Detroit"
+  },
+  "active": false
+}
+

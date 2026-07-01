@@ -1,0 +1,47 @@
+{
+  "name": "PeptideCheck 05 - Publishing Draft",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "peptidecheck/publish-draft",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Publishing Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/publish-draft",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "x-api-key", "value": "={{$env.WORKFLOW_API_KEY}}"}
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { contentId: $json.body.contentId, mode: 'mixpost_draft' } }}",
+        "options": {"timeout": 120000}
+      },
+      "id": "PublishApi",
+      "name": "Publish Draft API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0]
+    }
+  ],
+  "connections": {
+    "Publishing Webhook": {
+      "main": [[{"node": "Publish Draft API", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Detroit"},
+  "active": false
+}
+

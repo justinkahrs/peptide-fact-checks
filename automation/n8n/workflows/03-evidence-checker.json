@@ -1,0 +1,47 @@
+{
+  "name": "PeptideCheck 03 - Evidence Checker",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "peptidecheck/evidence-check",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "Webhook",
+      "name": "Evidence Check Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/evidence-check",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "x-api-key", "value": "={{$env.WORKFLOW_API_KEY}}"}
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{ { claimId: $json.body.claimId } }}",
+        "options": {"timeout": 120000}
+      },
+      "id": "EvidenceApi",
+      "name": "Evidence API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0]
+    }
+  ],
+  "connections": {
+    "Evidence Check Webhook": {
+      "main": [[{"node": "Evidence API", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Detroit"},
+  "active": false
+}
+

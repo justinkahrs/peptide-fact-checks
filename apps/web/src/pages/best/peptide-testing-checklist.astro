@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {fallbackDisclosure} from "../../lib/fallback";
+---
+
+<BaseLayout title="The Peptide Buyer Red Flag Checklist" description="A practical checklist for reading peptide vendor claims, COAs, and research-use-only language.">
+  <main class="mx-auto max-w-7xl px-4 py-12 md:px-8">
+    <section class="grid gap-10 md:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Lead magnet</p>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">The Peptide Buyer Red Flag Checklist</h1>
+      </div>
+      <div class="pc-prose max-w-3xl">
+        <p>
+          This checklist helps readers evaluate peptide claims without treating anecdotes, screenshots, or vendor copy as clinical evidence.
+        </p>
+        <ol class="mt-6 grid gap-4">
+          <li>Watch for treatment, cure, prevention, or guaranteed-result language.</li>
+          <li>Check whether COAs are batch-specific and from an identifiable third-party lab.</li>
+          <li>Treat research-use-only language as a warning, not a consumer safety assurance.</li>
+          <li>Separate anecdotes from controlled human evidence.</li>
+          <li>Ask a licensed clinician about personal medical decisions.</li>
+          <li>Be skeptical of fake certainty around legal status, purity, and safety.</li>
+          <li>Look for clear affiliate and sponsor disclosure.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mt-12 border border-[var(--pc-line)] bg-white p-5">
+      <h2 class="text-lg font-semibold">Disclosure</h2>
+      <p class="mt-2 text-sm leading-6 text-zinc-600">{fallbackDisclosure}</p>
+    </section>
+  </main>
+</BaseLayout>
+

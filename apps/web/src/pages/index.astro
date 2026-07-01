@@ -1,0 +1,116 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClaimRow from "../components/ClaimRow.astro";
+import GradeBadge from "../components/GradeBadge.astro";
+import {getPeptides, getPublishedClaims, getVendors} from "../lib/data";
+
+const [peptides, claims, vendors] = await Promise.all([
+  getPeptides(),
+  getPublishedClaims(),
+  getVendors(),
+]);
+---
+
+<BaseLayout title="PeptideCheck" description="Peptide claims, graded by evidence.">
+  <main>
+    <section class="pc-fine-grid border-b border-[var(--pc-line)]">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.25fr_0.75fr] md:px-8 md:py-20">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Evidence-first peptide intelligence</p>
+          <h1 class="mt-5 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-tight text-zinc-950 md:text-6xl">
+            Peptide claims, graded by evidence.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">
+            PeptideCheck turns social hype, vendor claims, and regulatory updates into reviewed claim cards with evidence grades, source links, risk flags, and disclosure controls.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="border border-zinc-950 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:translate-y-px" href="/claims/tesamorelin-hiv-lipodystrophy-abdominal-fat">
+              View Evidence Card
+            </a>
+            <a class="border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:border-zinc-950 active:translate-y-px" href="/best/peptide-testing-checklist">
+              Red Flag Checklist
+            </a>
+          </div>
+        </div>
+        <aside class="bg-white p-5 shadow-[0_24px_60px_-38px_rgba(22,26,24,0.6)]">
+          <div class="border border-[var(--pc-line)] p-5">
+            <div class="flex items-center justify-between gap-4">
+              <p class="text-sm uppercase tracking-[0.14em] text-zinc-500">Internal Alpha</p>
+              <GradeBadge grade="A" />
+            </div>
+            <h2 class="mt-8 text-2xl font-semibold tracking-tight">Tesamorelin labeled-context check</h2>
+            <p class="mt-3 text-sm leading-6 text-zinc-600">
+              Supported in a narrow FDA-labeled context. Not a general weight-loss claim. This sample proves the end-to-end claim page, evidence list, disclosure, and video draft path.
+            </p>
+            <dl class="mt-8 grid grid-cols-3 gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] text-center">
+              <div class="bg-white p-4">
+                <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Peptides</dt>
+                <dd class="mt-2 text-2xl font-semibold">{peptides.length}</dd>
+              </div>
+              <div class="bg-white p-4">
+                <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Claims</dt>
+                <dd class="mt-2 text-2xl font-semibold">{claims.length}</dd>
+              </div>
+              <div class="bg-white p-4">
+                <dt class="text-xs uppercase tracking-[0.14em] text-zinc-500">Vendors</dt>
+                <dd class="mt-2 text-2xl font-semibold">{vendors.length}</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 md:px-8">
+      <div class="grid gap-8 md:grid-cols-[0.7fr_1.3fr]">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Published evidence cards</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight text-zinc-950">Reviewed claims</h2>
+        </div>
+        <div>
+          {claims.map((claim) => <ClaimRow claim={claim} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-[var(--pc-line)] bg-white">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-14 md:grid-cols-[1fr_1fr] md:px-8">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">MVP peptide database</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight">Launch peptide records</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-px border border-[var(--pc-line)] bg-[var(--pc-line)] md:grid-cols-3">
+          {peptides.slice(0, 10).map((peptide) => (
+            <a class="bg-white p-4 transition hover:bg-[var(--pc-bg)] active:translate-y-px" href={`/peptides/${peptide.slug}`}>
+              <span class="block font-semibold text-zinc-950">{peptide.name}</span>
+              <span class="mt-1 block text-xs uppercase tracking-[0.12em] text-zinc-500">{peptide.status}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-14 md:px-8">
+      <div class="grid gap-8 md:grid-cols-[1fr_1fr] md:items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Newsletter</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight">The Peptide Buyer Red Flag Checklist</h2>
+          <p class="mt-4 max-w-xl text-zinc-600">
+            A concise lead magnet covering vendor claims, COAs, research-use-only language, anecdotes, clinician questions, fake certainty, and affiliate disclosure.
+          </p>
+        </div>
+        <form class="grid gap-3 border border-[var(--pc-line)] bg-white p-5" method="post" action="/api/newsletter">
+          <label class="grid gap-2">
+            <span class="text-sm font-medium text-zinc-800">Email address</span>
+            <input class="border border-zinc-300 px-4 py-3 outline-none focus:border-zinc-950" type="email" name="email" required placeholder="reader@example.com" />
+          </label>
+          <input type="hidden" name="source" value="homepage-lead-magnet" />
+          <button class="border border-zinc-950 bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:translate-y-px" type="submit">
+            Send Checklist
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+

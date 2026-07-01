@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {fallbackDisclosure} from "../lib/fallback";
+---
+
+<BaseLayout title="Affiliate and Editorial Disclosures" description="PeptideCheck disclosure and editorial independence policy.">
+  <main class="mx-auto max-w-5xl px-4 py-12 md:px-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--pc-accent)]">Disclosures</p>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 md:text-6xl">Editorial independence comes first.</h1>
+    <div class="pc-prose mt-10">
+      <p>{fallbackDisclosure}</p>
+      <p>Affiliate availability, commission rate, sponsorship, or vendor relationship must not determine evidence grade, verdict, or ranking. Non-affiliate vendors can rank above affiliate vendors.</p>
+      <p>Sponsored profiles, affiliate links, and vendor relationships must be visibly disclosed before publication.</p>
+    </div>
+  </main>
+</BaseLayout>
+

@@ -1,0 +1,24 @@
+{
+	email admin@peptidefactchecks.com
+}
+
+peptidefactchecks.com {
+	reverse_proxy web:4321
+}
+
+www.peptidefactchecks.com {
+	redir https://peptidefactchecks.com{uri} permanent
+}
+
+admin.peptidefactchecks.com {
+	reverse_proxy directus:8055
+}
+
+automation.peptidefactchecks.com {
+	reverse_proxy n8n:5678
+}
+
+media.peptidefactchecks.com {
+	reverse_proxy minio:9000
+}
+

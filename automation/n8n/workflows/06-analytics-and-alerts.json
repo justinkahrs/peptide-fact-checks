@@ -1,0 +1,64 @@
+{
+  "name": "PeptideCheck 06 - Analytics And Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "DailySchedule",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: {\n  workflow: 'analytics-and-alerts',\n  message: 'Daily analytics placeholder. Connect Mixpost, Umami/Plausible, ad revenue, and affiliate conversion sources after account setup.',\n  recordsProcessed: 0\n} }];"
+      },
+      "id": "BuildSummary",
+      "name": "Build Analytics Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.WORKFLOW_API_BASE_URL}}/api/workflows/error",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "x-api-key", "value": "={{$env.WORKFLOW_API_KEY}}"}
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "jsonBody": "={{$json}}",
+        "options": {"timeout": 120000}
+      },
+      "id": "LogSummary",
+      "name": "Log Placeholder Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [[{"node": "Build Analytics Summary", "type": "main", "index": 0}]]
+    },
+    "Build Analytics Summary": {
+      "main": [[{"node": "Log Placeholder Summary", "type": "main", "index": 0}]]
+    }
+  },
+  "settings": {"executionOrder": "v1", "timezone": "America/Detroit"},
+  "active": false
+}
+
