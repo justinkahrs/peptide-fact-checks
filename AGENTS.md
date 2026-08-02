@@ -51,6 +51,10 @@ Current as of 2026-07-01. Verify before making production changes.
 - VPS host alias: `ssh senna-infra`.
 - Peptide project path on VPS: `~/Projects/peptide-fact-checker`.
 - VPS Compose file: `docker-compose.vps.yml`.
+- VPS database override: `docker-compose.shared-postgres.yml`. Production uses
+  the shared Senna pgvector server on the external `infra_data` network; the
+  base `postgres` service is retained only behind the `legacy-postgres` profile
+  for local/rollback use.
 - VPS Compose project name: `peptidefactchecks`.
 - Peptide containers are intentionally isolated from existing Senna Automation
   workloads:
@@ -83,9 +87,9 @@ Useful VPS commands:
 ```bash
 ssh senna-infra
 cd ~/Projects/peptide-fact-checker
-docker compose -f docker-compose.vps.yml --env-file .env -p peptidefactchecks ps
-docker compose -f docker-compose.vps.yml --env-file .env -p peptidefactchecks logs --tail=100 web
-docker compose -f docker-compose.vps.yml --env-file .env -p peptidefactchecks up -d --build web video-worker
+docker compose -f docker-compose.vps.yml -f docker-compose.shared-postgres.yml --env-file .env -p peptidefactchecks ps
+docker compose -f docker-compose.vps.yml -f docker-compose.shared-postgres.yml --env-file .env -p peptidefactchecks logs --tail=100 web
+docker compose -f docker-compose.vps.yml -f docker-compose.shared-postgres.yml --env-file .env -p peptidefactchecks up -d --build web video-worker
 ```
 
 If you must inspect shared n8n, be surgical. The user has allowed restarting

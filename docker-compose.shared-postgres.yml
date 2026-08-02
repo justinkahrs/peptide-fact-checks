@@ -1,0 +1,23 @@
+services:
+  postgres:
+    profiles: ["legacy-postgres"]
+
+  web:
+    depends_on: !override {}
+    environment:
+      DATABASE_URL: postgresql://${PEPTIDE_DB_USER:-peptide_app}:${PEPTIDE_DB_PASSWORD:?Set PEPTIDE_DB_PASSWORD}@shared-postgres:5432/${PEPTIDE_DB_NAME:-peptidefactchecks}
+    networks:
+      data: {}
+
+  video-worker:
+    depends_on: !override {}
+    environment:
+      DATABASE_URL: postgresql://${PEPTIDE_DB_USER:-peptide_app}:${PEPTIDE_DB_PASSWORD:?Set PEPTIDE_DB_PASSWORD}@shared-postgres:5432/${PEPTIDE_DB_NAME:-peptidefactchecks}
+    networks:
+      data: {}
+
+networks:
+  data:
+    external: true
+    name: infra_data
+
