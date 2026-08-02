@@ -1,6 +1,25 @@
+x-default-logging: &default-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
     profiles: ["legacy-postgres"]
+
+  redis:
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${PEPTIDE_REDIS_PASSWORD:?Set PEPTIDE_REDIS_PASSWORD}
+    environment:
+      PEPTIDE_REDIS_PASSWORD: ${PEPTIDE_REDIS_PASSWORD:?Set PEPTIDE_REDIS_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${PEPTIDE_REDIS_PASSWORD}\" --no-auth-warning ping"]
+    logging: *default-logging
 
   web:
     depends_on: !override {}
@@ -8,6 +27,7 @@ services:
       DATABASE_URL: postgresql://${PEPTIDE_DB_USER:-peptide_app}:${PEPTIDE_DB_PASSWORD:?Set PEPTIDE_DB_PASSWORD}@shared-postgres:5432/${PEPTIDE_DB_NAME:-peptidefactchecks}
     networks:
       data: {}
+    logging: *default-logging
 
   video-worker:
     depends_on: !override {}
@@ -15,9 +35,9 @@ services:
       DATABASE_URL: postgresql://${PEPTIDE_DB_USER:-peptide_app}:${PEPTIDE_DB_PASSWORD:?Set PEPTIDE_DB_PASSWORD}@shared-postgres:5432/${PEPTIDE_DB_NAME:-peptidefactchecks}
     networks:
       data: {}
+    logging: *default-logging
 
 networks:
   data:
     external: true
     name: infra_data
-
